@@ -1,0 +1,67 @@
+# template to deploy data api
+parameters:
+  vargroup: ''
+
+jobs:
+- job: Deploy
+  pool:
+    vmImage: 'Ubuntu-latest'
+  variables:
+  - group: ${{ parameters.vargroup }}
+  - name: webappname
+    value: 'api-$(env)-$(platform)-$(backendapiname)-$(location)'
+  - name: rgapp
+    value: 'rg-$(env)-$(platform)-$(location)'
+  steps:
+
+  - task: Bash@3
+    displayName: 'Set buildnumber'
+    inputs:
+      targetType: 'inline'
+      script: |
+        #!/bin/bash
+        str="$(Build.BuildNumber)"
+        echo 'BuildNumber='$str
+        IFS='_' read -a BUILD <<< "$str" 
+        buildnumbertemp=${BUILD[1]}
+        echo 'build suffix ='$buildnumbertemp
+        echo '##vso[task.setvariable variable=buildnumber]'$buildnumbertemp''
+
+  - task: Bash@3
+    displayName: 'Get current docker image'
+    inputs:
+      targetType: 'inline'
+      script: |
+        Image1=$(ImageName)':'$(buildnumber)
+        Image1=$(echo $Image1 | tr '[:upper:]' '[:lower:]')
+        echo '##vso[task.setvariable variable=DockerImage]'$Image1''
+
+  - task: AzureCLI@1
+    displayName: 'Execute Az cli import statements'
+    inputs:
+      azureSubscription: '$(svcconnection)'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        # the import command doesn't require firewall rules, but the following show command does, so ip address needs to be added to current acr
+        az acr login -n $(acr) 
+        imagetag="$(az acr repository show --name $(acr) --image $(DockerImage) --query '{name:name}' --output tsv)"
+        echo ' return imagetag='$imagetag
+        imagetagtoquery=$(BuildNumber)
+        echo 'imagetagtoquery='$imagetagtoquery
+        if [ "$imagetag" == "$imagetagtoquery" ]; then
+          echo 'Not importing.  '$(DockerImage)' already exists'
+        else
+          echo 'Importing image: '$(DockerImage)
+          registry=/subscriptions/$(sourcesubscription)/resourceGroups/$(acrrgsource)/providers/Microsoft.ContainerRegistry/registries/$(acrsource)
+          az acr import --name $(acr) --source $(DockerImage) --image $(DockerImage) --registry $registry --username $(acrsourceuser) --password $(acrsourcepwd)
+        fi
+
+  - task: AzureCLI@1
+    displayName: 'Assign Docker Image to Web App'
+    inputs:
+      azureSubscription: '$(svcconnection)'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        repourl=https://$(acrurl)
+        echo 'Deploying image to slot in webapp: '$(webappname)', in resource group: '$(rgapp)
+        az webapp config container set -n $(webappname) -g $(rgapp) -c $(acrurl)/$(DockerImage) --container-registry-url $repourl --container-registry-user $(acruser) --container-registry-password $(acrpwd) -o none

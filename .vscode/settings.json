@@ -1,0 +1,34 @@
+{
+  "dbmlERDPreviewer.preferredTheme": "light",
+  "cSpell.words": [
+    "bullmq",
+    "ciphertext",
+    "crossrail",
+    "Devstree",
+    "dtos",
+    "homeworth",
+    "ilike",
+    "libphonenumber",
+    "luxon",
+    "Meili",
+    "MEILISEARCH",
+    "Millis",
+    "NOCOUNT",
+    "nodenext",
+    "nvarchar",
+    "presigner",
+    "timestamptz",
+    "UPDLOCK",
+    "uuidv",
+    "varchar"
+  ],
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "idf.pythonInstallPath": "/usr/bin/python3"
+}

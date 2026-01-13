@@ -1,0 +1,15 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y" # No license drama
+      MSSQL_SA_PASSWORD: "YourP@ssw0rd!" # Must meet strong password rules
+      MSSQL_PID: "Developer" # <= This makes it FREE & full-featured
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql # Persistent storage
+
+volumes:
+  mssql_data:

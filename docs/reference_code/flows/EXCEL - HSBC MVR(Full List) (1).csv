@@ -1,0 +1,1071 @@
+﻿ID,Form,Section,Element,Field Name,Short answer WIP,Len,Field Name Short ,Field Type,Field Notes,List Items,List Order By,Appears When,Links FROM (IDs),Links TO (IDs),Quest Report Number (Draft Report ID),Decline Code,PCV Blocker,Alert Text,Action ,Pop Up Alert or Banner Alert,Was Alert and action?
+Internal ID that is ony applicable to this form. Can be cross referenced to the Visio Document,Lender form that it applies to,Section within the Property Valuation Module,Element within the section (There are headers where the questions are grouped),(Question/Field)  Or  (Output/Action Type),,,Shortened Version of Question ,Input type for the question,Additional field characteristics/ format for Column E,These are the answers that should be avaialble per question relating to Column E,Order in which the answers should show,Logic as to when that question in column E would show / not show to the user. Number pertains to ID in Column A,ID that relates to why that question shows ,ID in Column A for the row impacts the IDs in this column,"When creating a draft report the answer the answer to column E will apply to the Quest report. If mulitple instances , concatenate the answer",Internal reference with IDs to a related spreadsheet showing Declines in the Valuation section of the app,"Internal reference with ID , in the scenario where a field is answered for this question then this should block the Present condition value or Value After Works figure in the Valuation section",Message that should appear in the application usually in the Banner,Requirement for the application with rules when an answer is given to that question,This shows if the alert should be a banner alert or a pop up alert,
+100,HSBC,Details,General,Is the address correct?,,0,0,Yes/No,,,,Always,,101,,,,,,,
+101,HSBC,Details,General,Please give reasoning,,0,0,Text,,,,"100 = ""No""",100,,,,,,,,
+102,HSBC,Details,General,House/Flat Name,,0,0,Text,,,,Always,,,,,,,,,
+103,HSBC,Details,General,Road Number,,0,0,Text,,,,Always,,,,,,,,,
+104,HSBC,Details,General,Road Name,,0,0,Text,,,,Always,,,,,,,,,
+105,HSBC,Details,General,Area,,0,0,Text,,,,Always,,,,,,,,,
+106,HSBC,Details,General,Town,,0,0,Text,,,,Always,,,,,,,,,
+107,HSBC,Details,General,County,,0,0,Text,,,,Always,,,,,,,,,
+108,HSBC,Details,General,Postcode,,0,0,Text,ALL CAPS,,,Always,,,,,,,,,
+109,HSBC,Details,General,Date of Inspection:,,0,0,Date,(dd/mm/yy),,,Always,,,,,,,,,
+110,HSBC,Details,General,Time of Arrival:,,0,0,Time,(hh:mm),,,Always,,,,,,,,,
+111,HSBC,Details,General,Time of Departure:,,0,0,Time,(hh:mm),,,Always,,,,,,,,,
+112,HSBC,Details,General,Person Present/Access:,,0,0,Single Select,,"Agent, Owner, Tenant, Neighbour, Keys, Site, Builder, Other",As written,Always,,,,,,,,,
+113,HSBC,Details,General,Mortgage Purpose:,,0,0,Single Select,,"Purchase, Remortgage, Revaluation, Not Known",,Always,,"114, 115, 116, 300, 301, 473, 474, 475, 476, 9026, 3012",,,,,,,
+114,HSBC,Details,General,Time on market:,,0,0,Date,"""Not Known"" Option Available",,,"113 = ""Purchase""",113,,,,,,,,
+115,HSBC,Details,General,Asking price:,,0,0,Currency,"""Not Known"" Option Available",,,"113 = ""Purchase""",113,,,,,,,,
+116,HSBC,Details,General,Agents Name,,0,0,Text,"""Not Known"" Option Available",,,"113 = ""Purchase""",113,,,,,,,,
+117,HSBC,Details,General,Is the EV/PP provided on the instruction correct?,Is the EV/PP correct?,21,1,Yes/No,(Display Instructed value),,,Always,,118,,,,,,,
+118,HSBC,Details,General,Record amendments:,,0,0,Currency,,,,"117 = ""No""",117,119,,,,,,,
+119,HSBC,Details,General,Amended EV/PP is (X) Please provide explanation:,EV/PP Explanation,17,1,Text, (X) = 118 Value,,,118 has Value Added,118,,,,,,,,
+120,HSBC,Details,General,Occupancy Status:,,0,0,Single Select,,"Owner-occupied, Vacant, Tenanted",,Always,,"121, 127, 128, 129",,,,,,,
+121,HSBC,Details,General,Record tenancy details:,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Right to Buy Tenant, Assured Shorthold Tenancy, Protected Tenancy, House in Multiple Occupation, Licensable HMO ",Alphabetically,"120 = ""Tenanted""",120,"122, 123, 125, 126, 9001",,,,,,,
+122,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"121 = ""Right To Buy Tenant""",121,,"8.5.1 = ""Yes""  & 8.5.2 = "" It is understood that the applicant is purchasing the property from the local authority/Housing association as a sitting tenant and therefore at a concessionary price. The valuation ignores discount provisions/pre-emption clauses.",,,,,,
+123,HSBC,Details,General,Passing Rent:,,0,0,Currency,"""Not Known"" Option Available",,,"121 <> ""Right To Buy Tenant""",121,,,,,,,,
+124,HSBC,Details,General,Is anyone available to answer further questions about the property?,Further questions Y/N,21,1,Yes/No,,,,Always,,"130, 131, 132, 133, 135, 137",,,,,,,
+125,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"121 = ""Licensable HMO"" & JOB TYPE = ""MVR""",121,,"9.1.1 = ""No"" & 9.1.2 = ""The property is a Licensable HMO.""",,,,,,
+126,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"121 NOT IN ( ""Right To Buy Tenant"" , ""Licensable HMO"" )","121,123",,"7.2.2 = ""Passing rent of £(ID 123) OR Details of rental agreement not known)",,,,,,
+127,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"120 = ""Owner-occupied""",120,,"7.2.1 = ""No""",,,,,,
+128,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"120 = ""Vacant""",120,,"7.2.1 = ""No""",,,,,,
+129,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"120 = ""Tenanted""",120,,"7.2.1 = ""Yes""",,,,,,
+130,HSBC,Details,General,When did the current owner purchase the property?,Purchase date,13,1,Date,"""Not Known"" Option Available",,,"124 = ""Yes""",124,,,,,,,,
+131,HSBC,Details,General,Purchase Price paid?,,0,0,Currency,"""Not Known"" Option Available",,,"124 = ""Yes""",124,,,,,,,,
+132,HSBC,Details,General,Have there been any structural repairs (e.g. underpinning or strengthening)?,Structural repairs?,19,1,Yes/No,"""Not Known"" Option Available",,,"124 = ""Yes""",124,"133, 134, 138",,,,,,,
+133,HSBC,Details,General,The property has had:,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available",underpinning carried out,,"132 = ""Yes""",132,138,,,,,,,
+134,HSBC,Details,General,How long ago were they carried out?,Repairs carried out date,24,1,Single Select,"""Not Known"" Option Available","within the last month, within the last year, within the last 3 years, within the last 10 years, more than 10 years ago",,"132 = ""Yes""",132,138,,,,,,,
+135,HSBC,Details,General,Are there any proposed works / improvements ?,Proposed works?,15,1,Yes/No,"""Not Known"" Option Available",,,"124 = ""Yes""",124,136,,,,,,,
+136,HSBC,Details,General,Proposed works / Improvements comprises of:,Works comprise of?,18,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","a loft conversion, a basement conversion, a rear extension, a side extension, a garage extension, a garage conversion into habitable space, removal of chimney breast, complete refurbishment, replacement of bathroom fittings, replacement of kitchen fittings",,"135 = ""Yes""",135,,,,,,,,
+137,HSBC,Details,General,Have any works been carried out which might be covered by a warranty or guarantee?,Guaranteed works?,17,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","timber treatment, damp proofing, underpinning, wall tie replacement, double glazing, N/A",,"124 = ""Yes""",124,,,,,,,,
+138,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"132 = ""Yes""","132, 133, 134",,"7.4.1 = ""Y"" & 7.4.2 = ""We understand that the property has ID133 , ID134. The conveyancer should confirm that necessary approvals were obtained and make enquiries in respect to availability of guarantees for this work.""",,,,,,
+139,HSBC,Details,General,Weather:,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","Dry, Wet, Snow, Fog",,Always,,,,,,,,,
+140,HSBC,Details,General,Furnishings:,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","Furnished, Part Furnished, Unfurnished",,Always,,,,,,,,,
+141,HSBC,Details,General,Floor coverings:,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","All, Part, None",,Always,,,,,,,,,
+142,HSBC,Details,General,Property Location,,0,0,Single Select,,"England, Wales, Mainland Scotland, Scottish Isles, Northern Ireland, Channel Islands, Isle of Man",,Always,,"151, 152, 185, 186, 187, 191, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 472, 473, 474, 475, 476, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 527, 535, 9007, 9008, 9043, 9044, 9045, 9046, 9052, 9054, 9055, 9052, 9054, 9055",,,,,,,
+143,HSBC,Details,General,Are there any significant limitations to inspection over and above normal occupation?,Inspection Limitations?,23,1,Single Select,,"Yes, Yes - No access to site (new build), No",,Always,,"144, 145, 9002, 9169, 9170, 9171, 9172, 9173",,,,,,,
+144,HSBC,Details,General,The inspection was limited by…,Limitations were ...,20,0,Text,,,,"143 = ""Yes""",143,,,,,,,,
+145,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"143 = ""Yes - No access to site (new build)""",143,"9054, 9055","8.5.1 ="" Y"" & 8.5.2 = ""It was not possible to inspect the property as no access was available on site. The valuation is therefore based on information provided by the developer. The lender’s legal adviser should refer any discrepancies to the valuer.""",,,,,,
+146,HSBC,Details,General,Property Type,,0,0,Single Select,,"House, Bungalow, Chalet Bungalow, Flat, Studio Flat, Maisonette, Tenement Flat",,Always,,"147, 149,  154, 155, 156, 158, 159, 170, 196, 230, 9174",,,,,,,
+147,HSBC,Details,General,Property Style,,0,0,Single Select,,"Detached, Linked Detached, Semi-Detached, Mid Terrace, End Terrace, Back to Back",,"146 IN ( ""House"", ""Bungalow"", ""Chalet Bungalow"" )",146,148,,,,,,,
+148,HSBC,Details,General,Please select a style which ‘best fits’ the property:,Property style,14,1,Single Select,,"Detached, Linked Detached, Semi-Detached, Mid Terrace, End Terrace, Back to Back",,"147 IN ( ""Back to Back"", ""Other (Describe)"" )",147,,,,,,,,
+149,HSBC,Details,General,Build Format,,0,0,Single Select,,"Purpose Built, Converted",,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )",146,"441, 442 ,496, 497, 506, 507",,,,,,,
+150,HSBC,Details,General,Is the property a listed building?,Listed building?,16,1,Yes/No,,,,Always,,"151, 152, 623, 624, 625, 9084, 9085",,,,,,,
+151,HSBC,Details,General,Please select the Grade:,,0,0,Single Select,,"Grade I, Grade II, Grade III",,"150 = ""Yes"" &  142 NOT IN (""Mainland Scotland"", ""Scottish Isles"")","150, 142",,,,,,,,
+152,HSBC,Details,General,Please select the Grade:,,0,0,Single Select,,"Grade A, Grade B, Grade C",,"150 = ""Yes"" &  142 IN (""Mainland Scotland"", ""Scottish Isles"")","150, 142",,,,,,,,
+153,HSBC,Details,General,Is the property of public sector origins?,Public Sector?,14,1,Yes/No,,,,Always,,"154, 161, 162, 163, 164, 165, 166, 9004, 9005",,,,,,,
+154,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"153 = ""Yes"" & 146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )","153, 146",,"3.1.2 = ""Yes"" & 3.1.3 = ""The property forms part of a block of public sector origin.""",,,,,,
+155,HSBC,Details,General,Number of Floors in Block,,0,0,Number,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )",146,"161, 162, 163, 164, 165, 166, 171,172, 173, 175",,,,,,,
+156,HSBC,Details,General,Main accommodation on which floor: (lower floor if duplex flat),Main accomodation floor,23,1,Single Select,,"B, LG, G",,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )",146,157,,,,,,,
+157,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"156 IN (""B"", ""LG"")",156,,"7.4.1 = ""Yes"" & 7.4.2 = ""The property is located on the ID 156 floor Level.""",,,,,,
+158,HSBC,Details,General,Number of Units in block,,0,0,Number,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )",146,"9004, 9005",,,,,,,
+159,HSBC,Details,General,Is there a functioning lift to the entrance of the flat?,Lift to flat?,13,1,Yes/No,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )",146,"161, 162, 163, 164, 165, 166, 9004, 9005",,,,,,,
+161,HSBC,Details,General,"Flats in high or medium rise blocks without a working lift are typically unacceptable to the lender. However, good quality purpose-built or converted blocks of flats in prestigious areas of central London or in prime city centres (where the benefits of city living outweigh the unusual market resistance to high rise blocks, exhibiting strong saleability, in good condition and with sustainable re-sale potential) may be considered on individual merit by the valuer and recommended by exception via underwriter referral.
+
+Considering these points, do you consider the property is suitable security for the lender?",No lift is suitable?,20,1,Yes/No,,,,"159 =""No"" & 155 > ""4"" & 153 = ""No""","159, 155, 153","160, 167, 168, 169, 9003",,,,,,,
+162,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"159 =""No"" & 155 > ""4"" & 153 = ""Yes""","159, 155, 153",,"3.1.2 = ""Yes"" & 3.1.3 ="" The property is contained in a medium/high rise block and has no functioning lift."" & 9.1.1 = ""No""  & 9.1.2 = ""The property forms part of a medium/high rise block of public sector origin and has no functioning lift and is not acceptable for the bank’s lending purposes.""",,,,,,
+163,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"159 =""No"" & 155 <= ""4"" & 153 = ""Yes""","159, 155, 153",,"3.1.2 = ""Yes"" & 3.1.3 = ""The property is contained in a low rise block of public sector origins.""",,,,,,
+164,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"159 =""Yes"" & 155 > ""6"" & 153 = ""Yes""","159, 155, 153",,"3.1.2 = ""Yes"" & 3.1.3 = ""The property is contained in a medium/high rise block of public sector origins."" & 9.1.1 = ""No"" & 9.1.2 = ""The property forms part of a high/medium rise block of public sector origin and is not acceptable for the bank’s lending purposes.""",,,,,,
+165,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"159 =""Yes"" & 155 IN (""5"",""6"")"" & 153 = ""Yes""","159, 155, 153",,"3.1.2 = ""Yes"" & 3.1.3 = ""The property is contained in a low rise block of public sector origins.""",,,,,,
+166,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"159 =""Yes"" & 155 < ""5"" & 153 = ""Yes""","159, 155, 153",,"3.1.2 = ""Yes"" & 3.1.3 = ""The property is contained in a medium/high rise block of public sector origins.""",,,,,,
+167,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"161 = ""No""",161,,"9.1.1 = ""No"" & 9.1.2 ="" The property forms part of a medium/high rise block and has no functioning lift and is not acceptable for the bank’s lending purposes.""",,,,,,
+168,HSBC,Details,General,"The property forms part of a medium/ high rise block and has no functioning lift. However, the property was noted to be… (Record your justifications)",Suitability justification,25,1,Single Select inc Add Option,"""Other (Describe)"" Option Available","in a prestigious location, of suitable marketability, supported by recent sales activity in the block, of sustainable resale potential",,"161 = ""Yes""",161,,,,,,,,
+169,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"161 = ""Yes""",161,,"8.5.1 = ""Yes"" & 8.5.2 = ""The property forms part of a medium/high rise block and has no functioning lift. However, the property was noted to be ID 167.""",,,,,,
+170,HSBC,Details,General,Is there any cladding or curtain wall glazing visible on the building?,Cladding?,9,1,Yes/No,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )",146,"171, 172, 175",,,,,,,
+171,HSBC,Details,General,"Is the property covered by the Building (Amendment) Regulations 2018, applicable where building work started after 21/03/19?",Building Regulations?,21,1,Yes/No,"""Not Known"" Option Available",,,"170 = ""Yes"" & 155 > ""6"" ","170, 155",,,,,,,,
+172,HSBC,Details,General,"Does the cladding appear to be ACM, MCM or HPL?",Cladding type?,14,1,Yes/No,,,,"170 = ""Yes"" & 155 < ""7"" ","170, 155",173,,,,,,,
+173,HSBC,Details,General,Does the cladding cover more than a quarter of the full elevations of the building (including windows and doors as estimated from what is visible standing at ground level)?,Cladding percentage,19,1,Yes/No,,,,"172 = ""No"" & 155 > ""4"" ","172, 155",174,,,,,,,
+174,HSBC,Details,General,Is there any other reason it should be regarded as a significant amount?,Significant amount?,19,1,Yes/No,,,,"173 = ""No""",173,175,,,,,,,
+175,HSBC,Details,General,Are there any balconies on the building?,Balconies?,10,1,Yes/No,,,,"(170 = ""No"" & 155 > ""4"" ) OR 174 = ""No""","170, 155, 174",176,,,,,,,
+176,HSBC,Details,General,Are the balconies stacked vertically?,Vertically stacked?,19,1,Yes/No,,,,"175 = ""Yes""",175,177,,,,,,,
+177,HSBC,Details,General,Are both the balustrades and decking constructed with combustible material?,Combustible material,20,1,Yes/No,,,,"176 = ""Yes""",176,178,,,,,,,
+178,HSBC,Details,General,Is the decking combustible and the balconies otherwise linked with combustible material?,Balconies linked?,17,1,Yes/No,,,,"177 = ""No""",177,,,,,,,,
+179,HSBC,Details,General,Are you (or the relevant department in your organisation) aware of an existing EWS1 or FRAEW rating?,EWS1 rating known?,18,1,Yes/No,,,,"171 IN (""No"", ""Not Known"") OR 172 = ""Yes"" OR 173 =""Yes"" OR 174 = ""Yes"" OR 177 = ""Yes"" OR 178 = ""Yes""","171, 172, 173, 174, 177, 178","180, 195, 9006, 9007, 9008",,,,,,,
+180,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"179 = ""No""",179,,"8.3.1 = ""Yes"" & 8.3.1.6 = ""Yes"" & 8.3.2 ""The external wall system of the subject property and/or balconies may contain potentially combustible materials. We require the Building Owner and/or its agent, as the ‘responsible person’ under the Regulatory Reform (Fire Safety) Order 2005, to provide a completed EWS1 form in respect of the building signed by a person holding a qualification from an organisation included in the EWS-Form List of Relevant Professional Bodies. The documentation must be fully completed and be accompanied by a letter (on headed paper) from the signing firm which details their area of business, qualifications and confirms they completed the form. Alternatively, a Fire Risk Assessment of External Walls based on PAS9980 may be provided.""",,,,,,
+181,HSBC,Details,General,Was the EWS1 or FRAEWS produced or signed by either Adam Kiziak or TriFire? (A),Produced by TriFire?,20,1,Yes/No,,,,"179 = ""Yes""",179,182,,,,,,,
+182,HSBC,Details,General,What is the rating?,,0,0,Single Select,,"Acceptable FRAEW (or EWS1 A1, A2, B1), Unacceptable FRAEW (or EWS1 A3 or B2)
+",,"181 = ""Yes"" OR 181 = ""No""",181,"183, 184, 185, 186, 187, 191, 193, 9007, 9008",,,,,,,
+183,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"182 = ""Acceptable FRAEW (or EWS1 A1, A2, B1)"" & 181 = ""No"" ","182, 181",,"8.5.1 = ""Yes"" & 8.5.2 = ""The building has an acceptable EWS1 (A1, A2 or B1) / FRAEW rating.
+Our valuation is provided on the assumption that any required remedial works undertaken have been completed to an appropriate standard and the building complies with all legal, regulatory and fire safety requirements to satisfy a PAS9980 assessment.""",,,,,,
+184,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"182 = ""Acceptable FRAEW (or EWS1 A1, A2, B1)"" & 181 = ""Yes"" ","182, 181",,"7.4.1 = ""Yes"" & 7.4.2 = ""Confirmation should be obtained that the leaseholder of the flat qualifies for the protections granted by the Building Safety Act 2022 or that the developer of the building has entered into a Self-Remediation Contract with the government."" & 8.5.1 ="" Yes"" & 8.5.2 = ""Remedial work to the external wall system may be required.
+Future value and saleability may be affected in relation to the wider market until remedial/mitigation works are fully completed.
+Our valuation assumed the leaseholder benefits from the protections of the Building Safety Act 2022, that the works required will only cause a temporary disruption and have no material impact on value.
+In the professional opinion of the Valuer, at least one of the relevant pieces of information to support the valuation process is unknown but assumptions have been made (as agreed with the Bank) and a valuation can be provided.""",,,,,,
+185,HSBC,Details,General,Is the building listed as covered by the Welsh Government Safety Programme?,Welsh saftey programme,22,1,Yes/No,,,,"182 = ""Unacceptable FRAEW (or EWS1 A3 or B2)"" & 142 = ""Wales""","182, 142","192, 187, 9908",,,,,,,
+186,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"182 = ""Unacceptable FRAEW (or EWS1 A3 or B2)"" & 142 IN (""Channel Islands"", ""Isle of Man"")","182, 142",,"9.1.1 =""No"" & 9.1.2 = ""The building has an unacceptable EWS1 (A3 or B2) / FRAEW rating making the property unsuitable for lending purposes.""
+D76",,,,,,
+187,HSBC,Details,General,Is the property currently in mortgage with HSBC?,Already with HSBC?,18,1,Yes/No,,,,"(182 = ""Unacceptable FRAEW (or EWS1 A3 or B2)"" & 142 = ""Scotland"" & JOB TYPE = ""BTL"" )
+OR (191 = ""No"" & JOB TYPE = ""BTL"")
+OR (185 = ""No"" & JOB TYPE = ""BTL"")","182, 142, 191, 185","188, 189",,,,,,,
+188,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"187 = ""Yes"" OR 189 = ""Yes""","187, 189",,"8.3.1 = ""Yes"" & 8.3.1.6 = ""Yes"" & 8.3.2 = ""The building has an unacceptable EWS1 (A3 or B2) / FRAEW rating. Details of any known remediation/mitigation scheme and any leaseholder liability should be provided to the Valuer."" & 9.2.2 = ""1""
+PCV, VAW",,,,,,
+189,HSBC,Details,General,Have you been presented with verified documentation to show remedial work required to the cladding will be completed within the next six months?,Certificate of works?,21,1,Yes/No,,,,"187 = ""No""",187,"188, 190",,,,,,,
+190,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"189 =""No""",,,"9.1.1 = ""No"" &  9.1.2 = ""The building has an unacceptable EWS1 (A3 or B2) / FRAEW rating making the property unsuitable for BTL lending purposes.""",,,,,,
+191,HSBC,Details,General,Is the building eligble for remediation funding scheme?,Funding scheme?,15,1,Yes/No,,,,"182 = ""Unacceptable FRAEW (or EWS1 A3 or B2)"" & 142 = ""England""","182, 142","187, 9008",,,,,,,
+192,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"185 = ""Yes""",185,,"7.4.1 = ""Yes"" & 7.4.2 = ""This is a case where building safety remediation work is required. Legal Adviser to confirm that the building is in the Welsh Government Safety Programme or covered by the developer contract for Wales.""",,,,,,
+193,HSBC,Details,General,Is the date of issue on the EWS1 more that 5 years ago?,EWS1 over 5 years?,18,1,Yes/No,,,,"182 = ""Unacceptable FRAEW (or EWS1 A3 or B2)""",182,194,,,,,,,
+194,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"193 = ""Yes""",193,,"7.4.1 = ""Yes"" & 7.4.2 = ""Legal adviser to make enquiries to establish whether the expired EWS1 has been superseded by either a more recent EWS1 or a FRAEW. If so, a copy of the more recent document should be provided to the valuer for consideration."" & 8.5.1 = ""Yes"" & 8.5.2 = ""In arriving at the valuation, we have relied on the EWS1 form, prepared by a professionally qualified third party. In doing so, we are not offering any advice as to the accuracy, completeness or fitness for purpose of the form or its content and neither the individual preparing the valuation nor this firm shall have any liability to you, or any third party with whom you share the valuation, for any losses arising directly and solely as a result of any inaccuracies or errors in, or otherwise in any way related to, the EWS1 form.
+The EWS1 has expired and, in line with HSBC policy, it is assumed for the purposes of the valuation that it has not been superseded by a more recent EWS1 or FRAEW with a different assessment.""",,,,,,
+195,HSBC,Details,General,What is the date recorded on the EWS1 form?,EWS1 date,9,1,Date,(dd/mm/yy),,,"179 = ""Yes"" OR 179 = ""No""",179,,,,,,,,
+196,HSBC,Details,General,Is the property above or adjacent to commercial premises?,Proximity to commerical,23,1,Yes/No,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )",146,197,,,,,,,
+197,HSBC,Details,General,The property is … commercial premises:,Above/Adjacent,14,1,Single Select,,"above, adjacent to",,"196 = ""Yes""",196,"198, 201, 199, 202, 203, 204",,,,,,,
+198,HSBC,Details,General,Please specify the type/use of commercial premises that the property is above?,Commerical Type,15,1,Single Select inc Add Option,"""Other (Describe)"" Option Available","a public house, a restaurant, a takeaway, offices, a retail shop, an off licence, a dry cleaner, a petrol station",,"197 = ""Above""",197,200,,,,,,,
+199,HSBC,Details,General,Does the residential element have a separate access from the commercial element?,Seperate Access?,16,1,Yes/No,,,,"197 = ""Above""",197,"200, 9009",,,,,,,
+200,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"199 =""No""","198, 199",,"3.1.2 = ""No"" & 9.1.1 = ""No"" & 9.1.2 = ""The property is unsuitable for lending due to being above a ID198 with no separate access from the commercial element.""",,,,,,
+201,HSBC,Details,General,Please specify the type/use of commercial premises that is adjacent?,Commerical Type,15,1,Single Select inc Add Option,"""Other (Describe)"" Option Available","a public house, a restaurant, a takeaway, offices, a retail shop, an off licence, a dry cleaner, a petrol station",,"197 = ""adjacent to""",197,"230, 204",,,,,,,
+202,HSBC,Details,General,Select as appropriate:,,0,0,Single Select,,"Unsuitable for mortgage purposes, Saleability affected (reflected in value), No negative impact",,"197 = ""adjacent to""",197,"203, 204, 9010, 3020, 3021",,,,,,,
+203,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"202 =""Unsuitable for mortgage purposes""","197, 201, 202",,"3.1.2 = ""No"" & 9.1.1 = ""No"" & 9.1.2 = ""The property is unsuitable for lending due to being ID197 a ID201. The use and proximity of the commercial premises significantly limits demand and saleability.""",,,,,,
+204,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"202 =""Saleability affected (reflected in value)""","197, 201, 202",,"10.3 = ""X"" & 10.3.1 = ""The property was noted to be ID197 a ID201. The use and proximity of the commercial premises may potentially affect marketability and this has been considered in the valuation.""",,,,,,
+205,HSBC,Details,Location,Area predominantly:,,0,0,Single Select,,"Residential, Commercial, Industrial, Mixed",,Always,,,,,,,,,
+206,HSBC,Details,Location,Location Type:,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","City, Town, Semi-Rural, Suburb, Commuter Village, Remote Village, Isolated Rural Property",,Always,,,,,,,,,
+207,HSBC,Details,Location,In a Conservation Area?,,0,0,Yes/No,,,,Always,,,,,,,,,
+208,HSBC,Details,Location,Are there Any Adverse Locational Factors?,Adverse Location?,17,1,Yes/No,,,,Always,,"209, 210, 213",,,,,,,
+209,HSBC,Details,Location,The property is….:,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","adjacent to non-residential uses, in a deprived inner city location, on a busy road, affected by railway noise, affected by air traffic noise, on a public sector housing estate, close to public sector housing, close to food restaurants, close to licensed premises",,"208 = ""Yes""",208,,,,,,,,
+210,HSBC,Details,Location,Select as appropriate:,,0,0,Single Select,,"No impact for mortgage purposes , Saleability affected (reflected in valuation) , Renders property unsuitable for mortgage purposes",,"208 = ""Yes""",208,"211, 212, 9011, 3020, 3021",,,,,,,
+211,HSBC,Details,Location,DRAFT REPORT OUTPUT ,,0,0,,,,,"210 = ""Saleability affected (reflected in valuation)""",210,,"10.3 = ""X"" & 10.3.1 = ""The property is noted to be ID210 This has been reflected in our valuation.",,,,,,
+212,HSBC,Details,Location,DRAFT REPORT OUTPUT ,,0,0,,,,,"210 = "" Renders property unsuitable for mortgage purposes""",210,,"9.1.1 = ""No"" & 9.1.2 = ""The property is noted to be ID210 which renders the property unsuitable for mortgage purposes.""",,,,,,
+213,HSBC,Details,Location,Status of Roads / Pavements abutting the property:,Status of roads,15,1,Single Select,,"Adopted - assumed, Private / Unadopted, Under Construction",,"208 = ""No""",208,"214, 215",,,,,,,
+214,HSBC,Details,Location,Does the road appear to be made?,Road made?,10,1,Yes/No,,,,"213 = ""Private / Unadopted""",213,,,,,,,,
+215,HSBC,Details,Location,DRAFT REPORT OUTPUT ,,0,0,,,,,"213 = ""Under Construction""",213,"215, 216","7.4.1 = ""Yes"" & 7.4.2 = ""The conveyancer should confirm that a bond or other agreement is in place between the developer and the relevant local authorities for the roads and sewers.""",,,,,,
+216,HSBC,Details,Location,DRAFT REPORT OUTPUT ,,0,0,,,,,"214 = ""Yes""",214,9011,"7.4.1 ="" Yes"" & 7.4.2 = ""The road may be unadopted. The conveyancer should check access arrangements and potential liabilities.""",,,,,,
+217,HSBC,Details,Location,DRAFT REPORT OUTPUT ,,0,0,,,,,"214 = ""No""",214,,"7.4.1 = ""Yes"" & 7.4.2 =  ""The road is currently unmade. It is assumed that suitable access and ongoing maintenance arrangements are in place.""",,,,,,
+218,HSBC,Details,Tenure & Legal,Record Tenure,,0,0,Single Select,,"Freehold, Leasehold,  Former Feuhold/Absolute, Commonhold,  (If Channel Islands) Share Transfer, (If Channel Islands) Flying Freehold ",,Always,,"220, 221, 230, 233, 234,  235, 249, 272, 9012",,,,,,,
+219,HSBC,Details,Tenure & Legal,Source of Tenure Information,Source of tenure,16,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","Owner, Agent (or sales details), Builder (or Developer), Provided on instruction, Land Registry, None (i.e., assumed by valuer)",,Always,,,,,,,,,
+220,HSBC,Details,Tenure & Legal,Unexpired Term,,0,0,Number,"""Not Known"" Option Available",,,"218 = ""Leasehold""",218,"222, 223, 227, 228, 229, 9013",,,,,,,
+221,HSBC,Details,Tenure & Legal,Ground Rent,,0,0,Currency,"""Not Known"" Option Available",,,"218 = ""Leasehold""",218,"237, 238, 241",,,,,,,
+222,HSBC,Details,Tenure & Legal,ALERT,,0,0,,,,,220 BETWEEN 50-85,220,,,,,"""HSBC will typically only accept a property with a lease term of less than 85 years if it is located in an area where there is proven saleability for such properties, such as Central London. Valuers must check lending policy before accepting a short lease term.""",,Pop Up,
+223,HSBC,Details,Tenure & Legal,Is there good saleability in the local market for a property of this type with a short lease?,Good Saleabilty?,16,1,Yes/No,,,,220 BETWEEN 50-85,220,"224, 225, 226, 9012",,,,,,,
+224,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"223 = ""No""",223,,,,,,,,
+225,HSBC,Details,Tenure & Legal,Please briefly explain why the property is considered suitable,Why Suitbale?,13,1,Text,,,,"223 = ""Yes""",223,,,,,,,,
+226,HSBC,Details,Tenure & Legal,Is the length of the mortgage term known?,Mortgage term known?,20,1,Yes/No,,,,"223 = ""Yes""",223,"227, 228, 229, 236, 9013",,,,,,,
+227,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"ID226 = ""No"" & ID220 - 50 = C","226, 220",,"7.4.1 = ""Yes"" & 7.4.2 = ""The valuation is provided on the assumption that the term of the mortgage being granted will be no more than (C) years. Where the mortgage term is longer, the property may be unsuitable security for lending."" & 8.5.1 = ""Yes"" & 8.5.2 = ""It is understood that the unexpired term of the lease is ID220 years. This detracts from marketability and is reflected in the valuation figure. The valuer considers there is acceptable saleability for the property in the local market to meet lending policy requirements.""",,,,,,
+228,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"ID226 = ""Yes"" & ID220 - ID236 > 50","226, 220, 236",,"7.4.1 = ""Yes"" & 7.4.2 = ""The valuation is provided on the assumption that the term of the mortgage being granted will be no more than (B) years. Where the mortgage term is longer, the property may be unsuitable security for lending."" & 8.5.1 = ""Yes"" & 8.5.2 = ""It is understood that the unexpired term of the lease is ID220 years. This detracts from marketability and is reflected in the valuation figure. The valuer considers there is acceptable saleability for the property in the local market to meet lending policy requirements.""",,,,,,
+229,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"ID226 = ""Yes"" & ID220 - ID236 <= 51","226, 220, 236",,"9.1.1 = ""No"" & 9.1.2 = ""It is understood that the property will have 50 or fewer years remaining on the lease once the mortgage expires. We are therefore unable to recommend the property as suitable mortgage security.""
+D81",,,,,,
+230,HSBC,Details,Tenure & Legal,Is the property any of the following?,Coach House?,12,1,Single Select,,"Flat where the security comprises the freehold of the whole building, Coach House, Flat above vehicular access, Tyneside flat, None of the above",,"218 = ""Freehold"" & 146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )","218, 146","231, 232, 9014",,,,,,,
+231,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"230 = ""None of the above""",230,,"9.1.2 = ""We are unable to recommend the property as suitable mortgage security as it comprises a freehold flat.""",,,,,,
+232,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"230 IN (""Flat where the security comprises the freehold of the whole building"", ""Coach House"", ""Flat above vehicular access"", ""Tyneside flat"")",230,,"7.4.1 = ""Yes"" & 7.4.2 = ""The property is a freehold ID230. It is assumed that the tenure and insurance arrangements are acceptable for lending. Legal advisor to investigate.""",,,,,,
+233,HSBC,Details,Tenure & Legal,Service Charge,,0,0,Currency,"""Not Known"" Option Available",,,"218 = ""Share Transfer"" ",218,,,,,,,,
+234,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"218 = ""Share Transfer"" ",218,,"7.1.5 = ""999"" & 7.1.6 = ""0"" & 7.4.1 = ""Yes"" & 7.4.2 = ""The tenure is understood to be share transfer. The unexpired term and ground rent questions have been answered as 0 to enable report sign off.""",,,,,,
+235,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"218 = ""Flying Freehold"" ",218,,"7.4.1 = ""Yes"" & 7.4.2 = ""The tenure is understood to be flying freehold.""",,,,,,
+236,HSBC,Details,Tenure & Legal,The mortgage term is:,,0,0,Number,,,,"226 = ""Yes""",226,"229, 228",,,,,,,
+237,HSBC,Details,Tenure & Legal,Is the property within Greater London?,Property in London,18,1,Yes/No,,,,ID221 > 250,221,238,,,,,,,
+238,HSBC,Details,Tenure & Legal,Has the ground rent been subject to a previous review?,Ground rent review,18,1,Yes/No,"""Not Known"" Option Available",,,"ID237 = ""No"" OR ID221 >1000","237, 221","239, 240",,,,,,,
+239,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"238 IN (""No"", ""Not Known"")",238,,"7.4.1 = ""Yes""  & 7.4.2 = ""This is a leasehold property where the ground rent provision is believed to be onerous, and a review by HSBC legal advisers is therefore required.""  & 8.5.1 = ""Yes""  & 8.5.2 = ""The valuation is provided on the assumption that the ground rent review details are not found to be onerous or that any necessary lease variation (see Section 7) will be obtained prior to mortgage completion.""",,,,,,
+240,HSBC,Details,Tenure & Legal,"Was the original ground rent figure at or below £250 (£1,000 in Greater London)?",Original ground rent,20,1,Yes/No,"""Not Known"" Option Available",,,"238 = ""Yes""",238,241,,,,,,,
+241,HSBC,Details,Tenure & Legal,Ground rent as percentage of property value:,Ground rent percentage,22,1,Single Select,,,,"ID221 <= 251 OR (ID221 < 1000 & ID237 = ""Yes"") OR ID240 = ""Yes""","221, 237, 240","242, 243, 244",,,,,,,
+242,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"241 = ""> 0.2%"" OR 243 = ""Yes""","241, 243",,"7.4.1 = ""Yes""  & 7.4.2 = ""This is a leasehold property where the ground rent provision is believed to be onerous, and a review by HSBC legal advisers is therefore required.""  & 8.5.1 = ""Yes""  & 8.5.2 = ""The valuation is provided on the assumption that the ground rent review details are not found to be onerous or that any necessary lease variation (see Section 7) will be obtained prior to mortgage completion.""",,,,,,
+243,HSBC,Details,Tenure & Legal,Is the property a new build?,New build?,10,0,Yes/No,,,,"241 = ""> 0.1% and ≤ 0.2%"" ",241,"242, 244, 413, 414",,,,,,,
+244,HSBC,Details,Tenure & Legal,Ground Rent Type,,0,0,Single Select,"""Not Known"" Option Available","Fixed, Escalating",,"241 = "" ≤ 0.1%"" OR 243 = ""No""","241, 243",245,,,,,,,
+245,HSBC,Details,Tenure & Legal,Please state the review period for ground rent:,Review period,13,1,Single Select,"""Not Known"" Option Available","10 years or longer, Less than 10 years",,"244 = ""Escalating""",244,247,,,,,,,
+246,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"244 = ""Not Known"" OR 245 = ""Not Known""","244, 245",,"7.4.1 = ""Yes"" & 7.4.2 = ""The ground rent review details are not known, and should be confirmed by HSBC legal advisers. The valuation is provided on the assumption that the ground rent review details are not found to be onerous or that any necessary lease variation will be obtained prior to mortgage completion.""",,,,,,
+247,HSBC,Details,Tenure & Legal,Do either of the following mechanisms apply?,Which mechanisms?,17,1,Single Select,"Linked to CPI/RPI, Doubling (or less) ≤ 20 Years, Neither",,,"245 = ""10 years or longer""",245,248,,,,,,,
+248,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"247 = ""Neither""",247,,"7.4.1 = ""Yes"" & 7.4.2 = ""This is a leasehold property where the ground rent provision is believed to be onerous, and a review by HSBC legal advisers is therefore required."" & 8.5.1 = ""Yes"" & 8.5.2 = ""The valuation is provided on the assumption that the ground rent review details are not found to be onerous or that any necessary lease variation (see Section 7) will be obtained prior to mortgage completion.""",,,,,,
+249,HSBC,Details,Tenure & Legal,Service Charge:,,0,0,Currency,"""Not Known"" Option Available",,,"218 = ""Leasehold""",218,250,,,,,,,
+250,HSBC,Details,Tenure & Legal,Is the Service Charge likely to adversely affect value or saleability?,Service charge saleabilty,25,1,Yes/No,,,,249 > 0,249,251,,,,,,,
+251,HSBC,Details,Tenure & Legal,Are the arrangements sufficiently adverse that the property should be declined?,Decline due to charge ,22,1,Yes/No,,,,"250 = ""Yes""",250,"252, 253, 9015",,,,,,,
+252,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"251 = ""No""",251,,"8.5.1 = ""Yes"" & 8.5.2 = ""It is understood there are onerous service charge arrangements for the property. This is deemed likely to have an adverse effect on saleability and has been reflected in the valuation figure.""",,,,,,
+253,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"251 = ""Yes""",251,,"8.5.1 = Yes & 8.5.2 = ""It is understood there are onerous service charge arrangements making the property unsuitable for lending purposes."" & 9.1.1 = ""No"" & 9.1.2 = ""Onerous service charge arrangements.""",,,,,,
+254,HSBC,Details,Tenure & Legal,Is there any evidence of commercial or agricultural use?,Commercial/Agricultural?,24,1,Multi Select,,"Commercial, Agricultural, Acceptable home-office evident, Acceptable domestic paddock/livestock noted, No",,Always,,"255, 256, 257, 258, 9016",,,,,,,
+255,HSBC,Details,Tenure & Legal,Record Commercial Details,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Staff were seen working from the property, Commercial signage was noted, Commercial visitors were noted, Outbuildings were seen to be used for commercial purposes, Static portacabins were seen in commercial use on the site, The domestic garage has been converted to office with signage and visiting members of public, The garage and yard are being used for repairing vehicles",,"254 = ""Commercial""",254,258,,,,,,,
+256,HSBC,Details,Tenure & Legal,Record Agricultural  Details,Agricultural  details,21,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Staff were seen working from the property, Agricultural signage was noted, Outbuildings were seen to be used for agricultural purposes, Land was noted to be used for agricultural purposes, An equestrian business was seen, Cattery/kennels for used non-domestic purposes have been noted",,"254 = ""Agricultural""",254,258,,,,,,,
+257,HSBC,Details,Tenure & Legal,Is the residential element greater than 40%?,Resi greater than 40%?,22,1,Yes/No,,,,"254 IN (""Commercial"", ""Agricultural"")",254,,,,,,,,
+258,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"254 IN (""Commercial"", ""Agricultural"")","254, 255, 256",,"7.3.1 = ""Yes"" & 7.3.2 = ID255/ID256 & 9.1.1 = ""No"" & 9.1.2 = ""We are unable to recommend the property as suitable mortgage security given the presence of commercial/agricultural use.""",,,,,,
+259,HSBC,Details,Tenure & Legal,"Are you aware of, or suspect there to be any occupancy restrictions?",Occupancy restrictions?,23,1,Yes/No,,,,Always,,260,,,,,,,
+260,HSBC,Details,Tenure & Legal,Select as appropriate:,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Live / Work Unit, Age Restrictions, Agricultural Restrictions, Holiday Home / Let, HMO Licensing",,"259 = ""Yes""",260,"261, 262, 263, 264, 265, 266, 267, 9017, 9018, 9019, 9020, 9021",,,,,,,
+261,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"260 = ""Live / Work Unit""",260,,"9.1.1 = ""No"" & 9.1.2 = ""We are unable to recommend the property as suitable mortgage security due to planning restrictions attached to live/work units.""",,,,,,
+262,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"261 = ""Age Restrictions""",260,,"9.1.1 = ""No"" & 9.1.2 = ""We are unable to recommend the property as suitable mortgage security due to age restrictions.""",,,,,,
+263,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"262 = ""Agricultural Restrictions""",260,,"9.1.1 = ""No"" & 9.1.2 = ""We are unable to recommend the property as suitable mortgage security due to agricultural restrictions on occupation.""",,,,,,
+264,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"263 = ""Holiday Home / Let""",260,,"9.1.1 = ""No"" & 9.1.2 = ""We are unable to recommend the property as suitable mortgage security due to holiday home occupational restrictions.""",,,,,,
+265,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"264 = ""HMO Licensing""",260,,"9.1.1 = ""No"" & 9.1.2 = ""We are unable to recommend the property as suitable mortgage security as it is a licensed HMO.""",,,,,,
+266,HSBC,Details,Tenure & Legal,The property is subject to an occupancy restriction to the effect that:,Restrictions...,15,1,Text,"""Other (Describe)"" Option Available",,,"265 = ""Other (Describe)""",260,270,,,,,,,
+267,HSBC,Details,Tenure & Legal,Is this type of restriction acceptable to the lender?,Acceptable to the lender?,25,1,Yes/No,,,,"266 = ""Other (Describe)""",260,"268, 269, 270, 9022",,,,,,,
+268,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"267 = ""Yes""",267,,"7.4.1 = ""Yes"", & 7.4.2 = ""The property is subject to an occupancy restriction to the effect that (as described). This has been considered in the valuation and the conveyancer should be asked to confirm that the restriction is as per the valuer's understanding. If the restriction is materially different, details should be referred back to the valuer as the valuation may need to be reviewed.""",,,,,,
+269,HSBC,Details,Tenure & Legal,The property cannot be recommended as suitable mortgage security because: ,Not suitbale because ...,24,1,Text,"""Other (Describe)"" Option Available",,,"267 = ""No""",267,270,,,,,,,
+270,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"267 = ""No""","266, 267, 269",,"9.1.2 = ""The property is subject to an occupancy restriction to the effect that ID266. The property cannot be recommended as suitable mortgage security because ID269.""",,,,,,
+271,HSBC,Details,Tenure & Legal,Are you aware of any low cost home ownership schemes?,Lost Cost Schemes?,18,1,Single Select,,"Yes – Shared Ownership, Yes – Shared Equity, No",,Always,,"272, 272, 273, 274, 275, 276",,,,,,,
+272,HSBC,Details,Tenure & Legal,ALERT,,0,0,,,,,"271 IN (Yes – Shared Ownership, Yes – Shared Equity) AND 218 = ""Leasehold""","271, 218",,,,,You must change tenure to Leasehold if this is a Shared Ownership case.,,Pop Up,
+273,HSBC,Details,Tenure & Legal,Please specify the percentage being held by the applicant:,% Held by the applicant,23,1,Number,,,,271 = Yes – Shared Ownership,271,,,,,,,,
+274,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,271 = Yes – Shared Ownership,271,,"8.5.1 = ""Yes""
+8.5.2 = ""It is understood the property is being purchased under a shared ownership scheme. The valuation is based on the 100% interest with vacant possession and assumes there will be no restrictions on resale. The conveyancer should verify that there are no unduly onerous covenants in the purchase agreement and lease.""",,,,,,
+275,HSBC,Details,Tenure & Legal,Please specify the percentage being held by the applicant:,% Held by the applicant,23,1,Number,,,,271 = Yes – Shared Equity,271,,,,,,,,
+276,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,271 = Yes – Shared Equity,271,,"8.5.1 = ""Yes""
+8.5.2 = ""It is understood the property is being purchased under a shared ownership scheme. The valuation is based on the 100% interest with vacant possession and assumes there will be no restrictions on resale. The conveyancer should verify that there are no unduly onerous covenants in the purchase agreement and lease.""",,,,,,
+277,HSBC,Details,Tenure & Legal,Are there any other legal matters needing further investigation?,Legal Matters?,14,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","No, Annex(es), Development Works in Proximity, Flying Freehold, Pedestrian Access Only, Rights of Way, Shared Drive/Access, Unimplemented Planning Permission ",,Always,,"278, 279,  281, 282, 283, 284, 285, 286, 287, 290, 291, 292, 293",,,,,,,
+278,HSBC,Details,Tenure & Legal,Describe the proposed development. (Describe),Describe devlopment ,20,1,Text,"""Other (Describe)"" Option Available",,,"277 = "" Development Works in Proximity""",277,286,,,,,,,
+279,HSBC,Details,Tenure & Legal,Select as appropriate,,0,0,Multi Select,,"The property extends over a neighbouring property, A neighbouring property extends over the property, The property extends over a shared access",,"277 = "" Flying Freehold""",277,"280, 287",,,,,,,
+280,HSBC,Details,Tenure & Legal,Percentage of floor area affected by flying freehold: [...]%,% Of flying freehold,20,1,Number,,,,"279 IN (""The property extends over a neighbouring property"", ""A neighbouring property extends over the property"", ""The property extends over a shared access"") ",279,,,,,,,,
+281,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"277 = "" Pedestrian Access Only""",277,,"7.4.2 = ""There is pedestrian access only at the property.""",,,,,,
+282,HSBC,Details,Tenure & Legal,Select as appropriate,,0,0,Single Select,,"[A] Subject has access over neighbouring land, [B] Neighbour has access over the subject land",,"277 = "" Rights of Way""",277,"288, 289",,,,,,,
+283,HSBC,Details,Tenure & Legal,Shared access arrangements,Shared access type,18,0,Multi Select,,"Shared vehicular access, Shared pedestrian access, Shared vehicular and pedestrian access",,"277 = ""  Shared Drive/Access""",277,290,,,,,,,
+284,HSBC,Details,Tenure & Legal,We are advised unimplemented planning permission exists for…,no permission exists for…,25,1,Text,"""Other (Describe)"" Option Available",,,"277 = "" Unimplemented Planning Permission""",277,291,,,,,,,
+285,HSBC,Details,Tenure & Legal,Describe details of other legal matter:,Describe legal matter,21,1,Text,"""Other (Describe)"" Option Available",,,"277 = "" Other""",277,292,,,,,,,
+286,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"277 = "" Development Works in Proximity""","277, 278",,"7.4.2 = ""ID278. The conveyancer should obtain details and refer back to the valuer for comment if required.""",,,,,,
+287,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"277 = "" Flying Freehold""","277, 279",,"7.4.2 = ""ID279, the conveyancer should ensure that the appropriate covenants are in existence.""",,,,,,
+288,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"282 = ""[A] Subject has access over neighbouring land""",282,,7.4.2 = The property has the benefit of access over the land of a neighbour. The conveyancer should verify the existence of appropriate rights.,,,,,,
+289,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"282 = ""[B] Neighbour has access over the subject land""",282,,7.4.2 = A neighbour has the benefit of access over the subject property. Conveyancer to check arrangements.,,,,,,
+290,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"277 = ""  Shared Drive/Access""","277, 283",,"7.4.2 = ""ID283. Conveyancer to check arrangements.""",,,,,,
+291,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"277 = "" Unimplemented Planning Permission""","277, 284",,"
+7.4.2 = ""We are advised unimplemented planning permission exists for ID284. Conveyancer to investigate further.""",,,,,,
+292,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"277 = "" Other""","277, 285",,"7.4.2 = ""ID285. The conveyancer should obtain details and refer back to the valuer for comment if required""",,,,,,
+293,HSBC,Details,Tenure & Legal,Is the annexe(s) proportionate in size to the main property?,Annexe proportionate,20,1,Yes/No,,,,"277 = ""Annexes(s)""",277,"294, 295, 9023",,,,,,,
+294,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"293 = ""No""",293,,"9.1.1 = ""No"" & 9.1.2 = ""The property includes annexe accommodation which is not proportionate in size to the main property.""
+ ",,,,,,
+295,HSBC,Details,Tenure & Legal,Does the annexe(s) adversely affect the saleability of the main property?,Annexe impacts saleabity?,25,1,Yes/No,,,,"293 = ""Yes""",293,"296, 297, 9024",,,,,,,
+296,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"295 = ""Yes""",295,,"9.1.1 = ""No"" & 9.1.2 = ""The property includes annexe accommodation which adversely affects the saleability of the main property.""
+",,,,,,
+297,HSBC,Details,Tenure & Legal,Non-residential use?,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","No, Airbnb, Guest house, Office, Shop, Live/work unit",,"295 = ""No""",295,"298, 299, 302, 9025",,,,,,,
+298,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"297 <> ""No""",,,"9.1.1 = ""No"" & 9.1.2 = ""The property includes annexe accommodation which has non-residential use: ID297.""",,,,,,
+299,HSBC,Details,Tenure & Legal,Is there evidence of a separate tenancy?,Seperate tenancy?,17,1,Yes/No,,,,"297= ""No""",297,"300, 301, 9026",,,,,,,
+300,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"299= ""Yes"" & 113 <>""Purchase""","299, 113",,"9.1.1 = ""No"" & 9.1.2 = ""The property includes annexe accommodation which is believed to be subject to a separate tenancy.""",,,,,,
+301,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"299= ""Yes"" & 113 = ""Purchase""","299, 113",,"7.4.2 = ""The property includes annexe accommodation which is believed to be subject to a separate tenancy. It is assumed that any tenancy will be terminated upon completion. Legal adviser to confirm.""",,,,,,
+302,HSBC,Details,Tenure & Legal,Is the annexe(s) held on a separate title?,Annexe separate title?,22,1,Yes/No,"""Not Known"" Option Available",,,"297 = ""No""",297,"303, 304",,,,,,,
+303,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"302 IN  (""No"", ""Not Known"")",302,,"7.4.2 = ""The property includes annexe accommodation. It is assumed that this is not held on a separate title. Legal adviser to check.""",,,,,,
+304,HSBC,Details,Tenure & Legal,Is access to the main property through the land in the annexe title?,Acces via annexe?,17,1,Yes/No,,,,"302 = ""Yes""",302,"305, 306",,,,,,,
+305,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"304 = ""No""",304,,"7.4.2 = ""The property includes annexe accommodation on a separate legal title. This has been excluded for valuation purposes.""",,,,,,
+306,HSBC,Details,Tenure & Legal,DRAFT REPORT OUTPUT ,,0,0,,,,,"304 = ""Yes""",304,,"7.4.2 = ""The property includes annexe accommodation on a separate legal title. Access to the main property appears to run through this title and a charge over the annexe title should therefore be taken.""",,,,,,
+307,HSBC,Details,Accommodation,Floors,,0,0,Increase/Decrease,,,,Always,,"308, 9027",,,,,,,
+308,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID307 <> 0,307,,5.1.1 = ID307,,,,,,
+309,HSBC,Details,Accommodation,Kitchens,,0,0,Increase/Decrease,,,,Always,,"310, 9028, 9029",,,,,,,
+310,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID309 <> 0,309,,5.1.2 = ID309,,,,,,
+311,HSBC,Details,Accommodation,Receptions,,0,0,Increase/Decrease,,,,Always,,,,,,,,,
+312,HSBC,Details,Accommodation,Bedrooms,,0,0,Increase/Decrease,,,,Always,,313,,,,,,,
+313,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID312 <> 0,312,,5.1.3 = ID312,,,,,,
+314,HSBC,Details,Accommodation,Baths (With WC),,0,0,Increase/Decrease,,,,Always,,"315, 9030",,,,,,,
+315,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID314 <> 0,314,,5.1.4 = ID314 & 5.1.5 = ID314,,,,,,
+316,HSBC,Details,Accommodation,Baths (No WC),,0,0,Increase/Decrease,,,,Always,,"317, 9030",,,,,,,
+317,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID316 <> 0,316,,5.1.4 = ID316,,,,,,
+318,HSBC,Details,Accommodation,Shower Rooms (With WC),,0,0,Increase/Decrease,,,,Always,,319,,,,,,,
+319,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID318 <> 0,318,,5.1.4 = ID318 & 5.1.5 = ID318,,,,,,
+320,HSBC,Details,Accommodation,Shower Rooms (No WC),,0,0,Increase/Decrease,,,,Always,,321,,,,,,,
+321,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID320 <> 0,320,,5.1.4 = ID320,,,,,,
+322,HSBC,Details,Accommodation,Separate WCs,,0,0,Increase/Decrease,,,,Always,,323,,,,,,,
+323,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID322 <> 0,322,,5.1.5 = ID322,,,,,,
+324,HSBC,Details,Accommodation,Utility,,0,0,Increase/Decrease,,,,Always,,,,,,,,,
+325,HSBC,Details,Accommodation,Conservatory,,0,0,Increase/Decrease,,,,Always,,,,,,,,,
+326,HSBC,Details,Accommodation,Attic rooms,,0,0,Increase/Decrease,,,,Always,,,,,,,,,
+327,HSBC,Details,Accommodation,Cellars,,0,0,Increase/Decrease,,,,Always,,,,,,,,,
+329,HSBC,Details,Accommodation,Gardens,,0,0,Multi Select,,"Front, Rear, On Separate Site, Communal Garden, None",,Always,,"330, 331, 9175",,,,,,,
+330,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,"329 IN (""None"", ""Communal Garden"")",329,,"5.2.2 = ""No""",,,,,,
+331,HSBC,Details,Accommodation,Does the plot exceed 1 acre?,Plot over 1 acre?,17,0,Yes/No,,,,"329 IN (""Front"", ""Rear"", ""Side"", ""On Separate Site"")",329,"332, 335, 336",,,,,,,
+332,HSBC,Details,Accommodation,Record approximate acreage,Acres ...,9,0,Number,,,,331 = Yes,331,334,,,,,,,
+333,HSBC,Details,Accommodation,Please select all land uses which apply,Land uses,9,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Maintained Garden, Woodland, Grassland, Paddock, Equestrian facilities, Animal grazing, Crop cultivation, Storage, Commercial, Leisure facilities",,331 = Yes,331,"337, 334",,,,,,,
+334,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,"333 IN (""Maintained Garden"", ""Woodland"", ""Grassland"", ""Paddock"", ""Equestrian facilities"") OR 337 Produced","332, 333, 337",,"8.5.1 = ""Yes""  &  8.5.2 = ""The property is understood to include land of approximately ID332 acres. The observed uses include ID333""",,,,,,
+335,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID331 > 14,331,,"5.2.2 = ""Yes""",,,,,,
+336,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,ID331 < 15,331,,"5.2.2 = ""No""",,,,,,
+337,HSBC,Details,Accommodation,ALERT,,0,0,,,,,"333 IN (""Animal grazing"", ""Crop cultivation"", ""Storage"", ""Commercial"")",333,,,,,One or more of the selected uses may be outside of lending policy. Please check lending policy and make additional appropriate selections in the legal section.,,Pop Up,
+338,HSBC,Details,Accommodation,Does the applicant own any land adjoining the subject property?,App owns adjoining land?,24,1,Yes/No,,,,Always,,"339, 340, 341",,,,,,,
+339,HSBC,Details,Accommodation,We understand that the applicant owns land adjoining the subject property which is currently used for,Adjoining land used for,23,1,Text,"""Other (Describe)"" Option Available",,,"338 = ""Yes""",338,,,,,,,,
+340,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,"338 = ""Yes""",338,,"8.5.1 = ""Yes"" & 8.5.2 = ""We understand that the applicant owns land adjoining the subject property which is currently used for ID339""",,,,,,
+341,HSBC,Details,Accommodation,Record approximate acreage of additional land,Size of adjoiniong land,23,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available",Less than 1 acre,,"338 = ""Yes""",338,,,,,,,,
+342,HSBC,Details,Accommodation,Single Garage,,0,0,Increase/Decrease,,,,Always,,"348, 360, 9050",,,,,,,
+343,HSBC,Details,Accommodation,Double Garage,,0,0,Increase/Decrease,,,,Always,,"349, 360, 9050",,,,,,,
+344,HSBC,Details,Accommodation,Tandem Garage,,0,0,Increase/Decrease,,,,Always,,"350, 360, 9050",,,,,,,
+345,HSBC,Details,Accommodation,Triple Garage,,0,0,Increase/Decrease,,,,Always,,"351, 360, 9050",,,,,,,
+346,HSBC,Details,Accommodation,Garage(s),,0,0,Multi Select,,None,,Always,,"347, 360",,,,,,,
+347,HSBC,Details,Accommodation,Is there space for a Garage?,Space for garage?,17,0,Yes/No,,,,"346 = ""None""",346,,,,,,,,
+348,HSBC,Details,Accommodation,Specify Style of Garage(s),Garage Style,12,0,Single Select,,"Detached (On-Site/Off-Site) , Attached, Integral, In-Block (On-Site/Off-Site)",,ID342 > 0,342,,,,,,,,
+349,HSBC,Details,Accommodation,Specify Style of Garage(s),Garage Style,12,0,Single Select,,"Detached (On-Site/Off-Site) , Attached, Integral, In-Block (On-Site/Off-Site)",,ID343 > 0,343,,,,,,,,
+350,HSBC,Details,Accommodation,Specify Style of Garage(s),Garage Style,12,0,Single Select,,"Detached (On-Site/Off-Site) , Attached, Integral, In-Block (On-Site/Off-Site)",,ID344 > 0,344,,,,,,,,
+351,HSBC,Details,Accommodation,Parking Arrangements,,0,0,Multi Select,,"Private Driveway, Open-Sided Carport, Undercroft Parking, On-site Allocated Space, Off-site Allocated Space, Communal/Unallocated Parking, Street Parking only, No Parking",,Always,,"361, 352, 362",,,,,,,
+352,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,"351 IN (""Private Driveway"", ""Open-Sided Carport"","" Undercroft Parking"", ""On-site Allocated Space"", ""Off-site Allocated Space"")",351,,"5.1.7 = ""Yes""",,,,,,
+353,HSBC,Details,Accommodation,Workshop,,0,0,Increase/Decrease,,,,Always,,9051,,,,,,,
+354,HSBC,Details,Accommodation,Office,,0,0,Increase/Decrease,,,,Always,,9051,,,,,,,
+355,HSBC,Details,Accommodation,Stables,,0,0,Increase/Decrease,,,,Always,,9051,,,,,,,
+356,HSBC,Details,Accommodation,Swimming Pool,,0,0,Increase/Decrease,,,,Always,,9051,,,,,,,
+357,HSBC,Details,Accommodation,Conservatory,,0,0,Increase/Decrease,,,,Always,,9051,,,,,,,
+358,HSBC,Details,Accommodation,Other (Describe),,0,0,Text,,,,Always,,9051,,,,,,,
+359,HSBC,Details,Accommodation,Outbuildings,,0,0,Multi Select,,None,,Always,,,,,,,,,
+360,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,342 > 0 OR 343 > 0 or 344 > 0 or 345 > 0,"342, 343, 344, 345",,"5.1.6 = ""Yes""",,,,,,
+361,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,"351 = ""None""",351,,"5.1.6 = ""No""",,,,,,
+362,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,"351 IN (""Communal/Unallocated Parking"", ""Street Parking only"", ""No Parking"")",351,,"5.1.7 = ""No""",,,,,,
+363,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,353 > 0,353,,5.1.8 = ID353,,,,,,
+364,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,354 > 0,354,,5.1.8 = ID354,,,,,,
+365,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,355 > 0,355,,5.1.8 = ID355,,,,,,
+366,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,356 > 0,356,,5.1.8 = ID356,,,,,,
+367,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,357 > 0,357,,5.1.8 = ID357,,,,,,
+368,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,358 > 0,358,,5.1.8 = ID358,,,,,,
+369,HSBC,Details,Accommodation,DRAFT REPORT OUTPUT ,,0,0,,,,,"359 = ""None""",359,,5.1.8 = 0,,,,,,
+370,HSBC,Details,Risks,Site topography is,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Level, Slight, Moderate, Steep",,Always,,,,,,,,,
+371,HSBC,Details,Risks,Any trees within influencing distance of the property?,Trees near the property?,24,1,Multi Select,,"Yes – Single Tree, Yes – Multiple Trees",,Always,,"372, 373, 374",,,,,,,
+372,HSBC,Details,Risks,ALERT,,0,0,,,,,"371 <> ""No""",371,,,,,Trees / vegetation in influencing distance of property,,Banner,
+373,HSBC,Details,Risks,Distance approximately from the property,Distance of trees,17,1,Number,,,,"371 <> ""No""",371,"375, 376",,,,,,,
+374,HSBC,Details,Risks,Specialist Report Required,Specialist Report Needed,24,0,Multi Select,,"None, Arboricultural, Structural",,"371 <> ""No""",371,"375, 376",,,,,,,
+375,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"374 = ""Arboricultural""","373, 374",,"8.3.1 = ""Yes"" & 8.3.1.5 = ""Yes"" & 8.3.2 =
+""A tree was / Some trees were noted approximately ID373 metres from the property.
+(This tree constitutes / These trees constitute) a risk to the structural integrity of the property.
+Specialist advice from an Arboricultural Consultant is required.""",,,,,,
+376,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"374 = ""Structural""","373, 374",,"8.3.1 = ""Yes"" & 8.3.1.4 = ""Yes"" & 8.3.2 =
+""A tree was / Some trees were noted approximately ID373 metres from the property.
+(This tree constitutes / These trees constitute) a risk to the structural integrity of the property.
+Specialist advice from a Structural Engineer is required.""",,,,,,
+377,HSBC,Details,Risks,"Are you aware of any structural movement, landslip or heave in the property or in the immediate vicinity",Movement in the vicinity,24,1,Yes/No,,,,Always,,"379, 381, 380, 3018",,,,,,,
+378,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,Always,,,8.2.1 = ID377,,,,,,
+379,HSBC,Details,Risks,Evidence of movement to the property was noted in the form of:,Evidence of movement ,21,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Cracking to masonry, Cracked render, Internal cracking, Bowed walls, Distortion to/around lintels, Distortion to/around openings, Roof spread, Tilting structure, Uneven/sloping floors, Fractured floors, Underpinning",,"377 = ""Yes""",377,"384, 386",,,,,,,
+380,HSBC,Details,Risks,ALERT,,0,0,,,,,"377 = ""Yes""",377,,,,,Photo of evident structural movement,,Pop Up,
+381,HSBC,Details,Risks,Does it appear longstanding and unlikely to be progressive?,Movement longstanding?,22,1,Yes/No,,,,"377 = ""Yes""",377,"382, 383",,,,,,,
+382,HSBC,Details,Risks,Select as appropriate,,0,0,Multi Select,,"No impact on saleability, Saleability affected, Severity renders property unsuitable for mortgage lending purposes",,"381 = ""Yes""",381,"384, 385, 9031, 3020, 3021",,,,,,,
+383,HSBC,Details,Risks,Select as appropriate,,0,0,Multi Select,,"Structural report required, Severity renders property unsuitable for mortgage lending purposes",,"381 = ""No""",381,"386, 387, 9032, 9033",,,,,,,
+384,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"382 = ""Saleability affected""","379, 382",,"10.3 = ""X"" & 10.3.1 = ""There is evidence of structural movement in the form of ID379. This appears to be longstanding but may deter some purchasers and affect marketability. This has been considered in the mortgage valuation.""",,,,,,
+385,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"382 = ""Severity renders property unsuitable for mortgage lending purposes""",382,,"9.1.1 =""No"" & 9.1.2 = ""The severity of structural movement renders the property unsuitable for mortgage lending purposes.""",,,,,,
+386,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"383 = ""Structural report required""","379, 383",,"8.3.1 = ""Yes""  & 8.3.1.4 = ""Yes"" &  8.3.2 = ""There is evidence of structural movement in the form of ID379. This may be progressive. Obtain a report from a structural engineer with regard to the structural condition of the property and carry out any recommendations under professional supervision.""",,,,,,
+387,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"383 = ""Severity renders property unsuitable for mortgage lending purposes""",383,,"9.1.1 = ""No"" & 9.1.2 = ""The severity of structural movement renders the property unsuitable for mortgage lending purposes.""",,,,,,
+388,HSBC,Details,Risks,Is there any reason to believe the property may be at risk of flooding?,Risk of Flooding?,17,1,Yes/No,,,,Always,,,,,,,,,
+389,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,Always,,,"8.1.1 = ""Yes""",,,,,,
+390,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,Always,,,"8.1.1 = ""No""",,,,,,
+391,HSBC,Details,Risks,Are you aware the property has previously flooded?,Property flooded before?,24,1,Yes/No,,,,"388 = ""Yes""",388,"392, 393",,,,,,,
+392,HSBC,Details,Risks,Please indicate date of last flooding,Date of flooding,16,1,Multi Select,"""Not Known"" Option Available","Within the last year, Within the last 3 years, Within the last 10 years, More than 10 years ago",,"391 = ""Yes""",391,,,,,,,,
+393,HSBC,Details,Risks,Please select flooding factor,Flooding factor,15,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Located in a flood risk area, Located near a watercourse",,"391 = ""No""",391,,,,,,,,
+394,HSBC,Details,Risks,Select as appropriate,,0,0,Multi Select,,"No impact for mortgage purposes, Saleability affected (reflected in valuation), Renders property unsuitable for mortgage purposes",,"388 = ""Yes""",388,"395, 395, 396, 9034, 3020, 3021",,,,,,,
+395,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"394 = ""No impact for mortgage purposes""",394,,"Add to 8.1.2 = ""(as selected A OR B)""",,,,,,
+396,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"394 = ""Saleability affected (reflected in valuation)""",394,,"Add to 8.1.2 = ""(as selected A OR B)"" & 10.3 = ""X"" & 10.3.1 = ""(as selected A OR B). This is likely to affect saleability and is reflected in the mortgage valuation. It is assumed that insurance can be achieved at normal rates.""",,,,,,
+397,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"394 = ""Renders property unsuitable for mortgage purposes""",394,,"Add to 8.1.2 = ""(as selected A OR B)"" &  9.1.1 = ""No"", 9.1.2 = (as selected A OR B). The risk of flooding renders the property unsuitable for mortgage lending purposes.",,,,,,
+398,HSBC,Details,Risks,Evidence of Japanese Knotweed?,Japanese Knotweed?,18,0,Yes/No,,,,Always,,"399, 400",,,,,,,
+399,HSBC,Details,Risks,Evidence of Japanese Knotweed was noted,Location of Knotweed?,21,1,Multi Select,,"On-site and causing material damage to a structure (living space, outbuilding, path, wall etc.) [Cat A],
+On-site and likely to prevent use of or restrict access to amenity space (refer to RICS GN Jan 2022) [Cat B],
+On-site and unlikely to prevent use of or restrict access to amenity space [Cat C],
+On adjoining land and within 3m of the boundary [Cat D],
+On adjoining land but beyond 3m of the boundary [Other]",,"398 = ""Yes""",398,"401, 402, 403, 404, 405, 9035",,,,,,,
+400,HSBC,Details,Risks,ALERT,,0,0,,,,,"398 = ""Yes""",398,,,,,Photo Prompt for Japanese Knotweed Infestation,,Pop Up,
+401,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"399 IN (""On-site and causing material damage to a structure (living space, outbuilding, path, wall etc.) [Cat A]"",
+""On-site and likely to prevent use of or restrict access to amenity space (refer to RICS GN Jan 2022) [Cat B]"")",399,,,,,,,,
+402,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"399 = ""On-site and unlikely to prevent use of or restrict access to amenity space [Cat C]"" OR 403 = ""No impact for mortgage purposes""",399,,,,,,,,
+403,HSBC,Details,Risks,Select as appropriate,,0,0,Multi Select,,"No impact for mortgage purposes,
+Defensive measures may be needed (specialist report),
+Renders property unsuitable for mortgage purposes",,"399 IN (""On adjoining land and within 3m of the boundary [Cat D]"",
+""On adjoining land but beyond 3m of the boundary [Other]"")",399,"404, 405, 9036, 9037",,,,,,,
+404,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"403 = ""Renders property unsuitable for mortgage purposes""","399, 403",,"9.1.1 = ""No"",
+9.1.2 = ""Japanese Knotweed was noted ID399. Saleability is considered to be significantly affected and as a result the property is not considered to be suitable mortgage security.""",,,,,,
+405,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"403 = ""Defensive measures may be needed (specialist report)""","399, 403",,"8.3.1.6 = ""X"",
+8.3.2 = ""Japanese Knotweed was noted ID399. Specialist advice should be sought on appropriate defensive action.""",,,,,,
+406,HSBC,Details,Risks,Any adverse site/risk factors?,Adverse site factors,20,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","None, Area of Wall Tie Failure, Asbestos, Bats, Contamination, EMFs, Gypsum Deposits, Landfill, Made-up ground, Mining Area, Mundic, Radon, Reclaimed land, Sub-soil problems, Shale/Red Ash",,Always,,"407, 408, 409, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 422, 423, 424, 426, 433, 435, 437, 438, 439, 9038, 9039",,,,,,,
+407,HSBC,Details,Risks,Subject property affected:,Subject affected?,17,0,Yes/No,,,,"406 = ""Area of Wall Tie Failure""",406,,,,,,,,
+408,HSBC,Details,Risks,The presence of asbestos is suspected in:,Location of the Asbestos?,25,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","External wall boards, Roof sheets, Roof tiles, Rainwater goods, Soffits and fascias, Window panels, Textured artex, Sprayed coatings, Pipe lagging, Insulating board, Water tank, Floor coverings",,"406 = ""Asbestos""",406,410,,,,,,,
+409,HSBC,Details,Risks,Select as appropriate:,,0,0,Multi Select,,"Damaged/Deteriorating – Action required, Acceptable Condition – No Action required",,"406 = ""Asbestos""",406,410,,,,,,,
+410,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"409 = ""Damaged/Deteriorating – Action required""","408,409",,"8.3.1 = ""Yes"" & 8.3.1.6 = ""Yes"" & 8.3.2 = ""The presence of asbestos is suspected in ID408, airborne fibres of which are hazardous to health. Asbestos may also be found in other parts of the property and therefore the whole property should be inspected by a licensed specialist to identify all asbestos-containing materials. Recommended works should be carried out to secure or remove these materials.""",,,,,,
+411,HSBC,Details,Risks,There is evidence of bats…,Location of the bats?,21,0,Single Select inc Add Option,"""Other (Describe)"" Option Available",Roosting in the roof voids,,"406 = ""Bats""",406,,,,,,,,
+412,HSBC,Details,Risks,The property is believed to be… contaminated land,Contamination Details...,24,1,Single Select,,,,"406 = ""Contamination""",406,,,,,,,,
+413,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"406 = ""Contamination"" & 243 = ""Yes""","406, 243",,"7.4.1 = ""Yes"" & 7.4.2 = ""The property is believed to be ID412 contaminated land and it is assumed that the builder has carried out the appropriate remedial works as part of the normal planning/building control process. The conveyancer should confirm that any decontamination works required have been completed to the satisfaction of the local authority.""",,,,,,
+414,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"406 = ""Contamination"" & 243 = ""No""","406, 243",,"7.4.1 = ""Yes"" & 7.4.2 = ""The property is believed to be ID412 contaminated land. The conveyancer should make enquiries of the Environment Agency in order to determine whether the property is likely to be affected. The results of the enquiries to be referred back to the surveyor prior to release of the advance.""",,,,,,
+415,HSBC,Details,Risks,There is high voltage supply equipment in the form of…,High Voltage Equipment,22,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","Built on, Within influencing distance of",,"406 = ""EMFs""",406,,,,,,,,
+416,HSBC,Details,Risks,Which is located:,,0,0,Text,"""Other (Describe)"" Option Available","Overhead power lines, An electrical sub-station, A mobile phone mast",,"406 = ""EMFs""",406,,,,,,,,
+417,HSBC,Details,Risks,The property is… a known area of gypsum deposits.,Gypsum deposits,15,1,Single Select,,"Built on, Within influencing distance of",,"406 = ""Gypsum Deposits""",406,,,,,,,,
+418,HSBC,Details,Risks,The property is… a landfill site,Landfill Site,13,1,Single Select,,"Built on, Within influencing distance of",,"406 = ""Landfill""",406,419,,,,,,,
+419,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"406 = ""Landfill""","406, 418",,"7.4.1 = ""Yes"" & 7.4.2 = ""It is understood that the property is ID418 a landfill site. The conveyancer should make enquiries of the relevant authorities to determine whether the property is likely to be adversely affected. The results of these enquiries to be referred back to the surveyor prior to the release of the advance.""",,,,,,
+420,HSBC,Details,Risks,Further investigation required?,Investigation needed?,21,1,Yes/No,,,,"406 = ""Made-up ground""",406,421,,,,,,,
+421,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"420 = ""Yes""",420,,"7.4.1 = ""Yes"" & 7.4.2 = ""The property is believed to be sited on made up ground. The conveyancer should make enquiries of the relevant authorities to determine whether the property is likely to be adversely affected.""",,,,,,
+422,HSBC,Details,Risks,Is the property in an area of past/current mining activity?,Mining activity?,16,1,Single Select,,"Past, Current",,"406 = ""Mining Area""",406,,,,,,,,
+423,HSBC,Details,Risks,Identify Type:,,0,0,Multi Select,,"Coal, Metalliferous, Brine/Salt, China clay",,"406 = ""Mining Area""",406,,,,,,,,
+424,HSBC,Details,Risks,Is a mining report required as a condition of the advance?,Mining Report Required?,23,1,Yes/No,,,,"406 = ""Mining Area""",406,425,,,,,,,
+425,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"424 = ""Yes""",424,,"8.3.1 = ""Yes"" & 8.3.1.1 = Yes,
+8.3.2 = Obtain a report from the relevant authority on historic and future mining activity.",,,,,,
+426,HSBC,Details,Risks,Select Mundic Report classification:,Mundic Report class:,20,1,Single Select,"""Not Known"" Option Available","A, A1, A/B, A2, A3, B, C",,"406 = ""Mundic""",406,"427, 428, 429, 430, 9040, 9041",,,,,,,
+427,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"426 IN (""A"",""A1"")",426,,"7.4.1 = Yes,
+7.4.2 = A Mundic Block report has been viewed by the surveyor and a classification of ID426 was noted. The conveyancer should ensure that the report is lodged with the title documents.",,,,,,
+428,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"426 IN (""A/B"",""A2"",""A3"")",426,,"3.1.2 = Yes,
+3.1.3 = The property may contain Mundic Block,
+7.4.1 = Yes,
+7.4.2 = A Mundic Block report has been viewed by the surveyor and a classification of ID426 was noted. The conveyancer should ensure that the report is lodged with the title documents.",,,,,,
+429,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"426 IN (""B"",""C"")",426,,"3.1.2 = Yes,
+3.1.3 = The property may contain Mundic Block,
+9.1.1 = No,
+9.1.2 = A Concrete Screening (Mundic) report has been seen advising a classification of ID426. The classification does not meet lender guidance and therefore no valuation has been provided.",,,,,,
+430,HSBC,Details,Risks,Please state area to be tested. The report should include…,Area to be tested,17,1,Single Select inc Add Option,"""Other (Describe)"" Option Available",No specific area,,"426 = ""Not Known""",426,"431, 432",,,,,,,
+431,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"430 <> ""No specific area""",430,,"3.1.2 = Yes,
+3.1.3 = The property may contain Mundic Block,
+8.3.1 = Yes,
+8.3.1.6 = Yes,
+8.3.2 = Obtain a Concrete Screening test report for the presence of Mundic, prepared in accordance with RICS guidelines, from a competent surveyor. The report should include ID430.",,,,,,
+432,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"430 = ""No specific area""",430,,"3.1.2 = Yes,
+3.1.3 = The property may contain Mundic Block,
+8.3.1 = Yes,
+8.3.1.6 = Yes,
+8.3.2 = Obtain a Concrete Screening test report for the presence of Mundic, prepared in accordance with RICS guidelines, from a competent surveyor.",,,,,,
+433,HSBC,Details,Risks,Further investigation required?,Investigation needed?,21,1,Yes/No,,,,"406 = ""Reclaimed land""",406,434,,,,,,,
+434,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"433 = ""Yes""",433,,"7.4.1 = Yes,
+7.4.2 = The property is believed to be sited on reclaimed land. The conveyancer should make enquiries of the relevant authorities to determine whether the property is likely to be adversely affected.",,,,,,
+435,HSBC,Details,Risks,Subject property affected?,Subject affected?,17,0,Yes/No,,,,"406 = ""Shale/Red Ash""",406,436,,,,,,,
+436,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"435 = ""Yes""",435,,"8.3.1 = Yes,
+8.3.1.6 = Yes,
+8.3.2 = Obtain a report and core test from an engineer or specialist contractor on the presence of deleterious materials within solid floors/oversite concrete and undertake any necessary remedial works under professional supervision.",,,,,,
+437,HSBC,Details,Risks,The property is… land with known sub-soil issues,Sub-Soil Issues,15,1,Single Select,,"Built on, Within influencing distance of",,"406 = ""Sub-soil problems""",406,,,,,,,,
+438,HSBC,Details,Risks,Please provide details of other risk matter,Other risk details,18,1,Text,,,,"406 = ""Other""",406,439,,,,,,,
+439,HSBC,Details,Risks,DRAFT REPORT OUTPUT ,,0,0,,,,,"406 = ""Other""","406, 438",,"8.5.1 = Yes,
+8.5.2 = ID438",,,,,,
+440,HSBC,Details,Construction,Original Year of Construction,Year of construction,20,0,Date,,,,Always,,"555, 556, 9065",,,,,,,
+441,HSBC,Details,Construction,"The property has been converted from an existing building, which originally comprised of…",Converted from?,15,1,Single Select inc Add Option,"""Other (Describe)"" Option Available","A single dwelling (e.g. house), A barn, A public house, Offices, A shop, A church, A school, A village hall",,"149 = ""Converted""",149,"443, 444, 445, 446",,,,,,,
+442,HSBC,Details,Construction,Approximate year of conversion:,Year of conversion,18,1,Date,,,,"149 = ""Converted""",149,"443, 445, 446",,,,,,,
+443,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"441 <> ""Offices""","441, 442",,3.1.5 = The property has been converted from ID441 in approximately ID442. The availability of appropriate consents/approvals should be confirmed by legal advisers.,,,,,,
+444,HSBC,Details,Construction,Were the office premises originally built for residential use?,Originally for resi use?,24,1,Yes/No,,,,"441 = ""Offices""",441,"445, 446, 9042",,,,,,,
+445,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"444 = ""Yes""","444, 441, 442",,"3.1.5 = The property has been converted from ID441 in approximately ID442, although the property was originally built for residential use. The availability of appropriate consents/approvals should be confirmed by legal advisers.",,,,,,
+446,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"444 = ""No""","444, 441, 442",,"3.1.5 = The property has been converted from ID441 in approximately ID442,
+9.1.1 = No,
+9.1.2 = The property has been converted from former offices which is not acceptable under lending policy.",,,,,,
+447,HSBC,Details,Construction,Is the property awaiting first occupation in its current form (e.g. new build or conversion)?,First occupation?,17,1,Yes/No,,,,Always,,"448, 449, 450, 451, 452, 453, 454, 458, 471, 9038",,,,,,,
+448,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"447= ""Yes""",447,,6.1.1 = Yes,,,,,,
+449,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"447 = ""No""",447,,6.1.1 = No,,,,,,
+450,HSBC,Details,Construction,Is original year of construction/conversion less than 10 years?,Less than 10 years old?,23,1,Yes/No,,,,"447 = ""No""",447,"496, 504, 506, 507, 458",,,,,,,
+451,HSBC,Details,Construction,Describe the work state,,0,0,Multi Select,,"Construction works not yet commenced, Foundations, Damp course level, First floor joist, Roof wall plate, Wind & weather tight, Plastered, 1st fix stage, 2nd fix stage, The kitchen is not installed, The bathroom is not installed, Completed sufficiently for mortgage purposes, Construction/Conversion works complete",,"447 = ""Yes""",447,457,,,,,,,
+452,HSBC,Details,Construction,Name of Builder/Developer:,Name of Builder,15,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","Self-Build/Custom Build, Barratt Homes, Taylor Wimpey, Persimmon Homes, Bellway Homes, David Wilson Homes",,"447 = ""Yes""",447,"457, 473, 475",,,,,,,
+453,HSBC,Details,Construction,Name of Design:,,0,0,Text,"""Not Known"" Option Available",,,"447 = ""Yes"" & 149 = ""Purpose Built""","149, 447",,,,,,,,
+454,HSBC,Details,Construction,Is the plot number known?,,0,0,Yes/No,,,,"447 = ""Yes""",447,"455, 456",,,,,,,
+455,HSBC,Details,Construction,Record Plot Number:,,0,0,Text,,,,"454 = ""Yes""",454,,,,,,,,
+456,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"454 = ""No""",454,,1.2.3 = N/K,,,,,,
+457,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"451 <> ""Construction/Conversion works complete"" & 452 = ""Self-Build/Custom Build""","451, 452",,"9.1.1 = No,
+9.1.2 = We understand that the property is a self-build or customer build which is currently incomplete. This is outside of Lender policy.",,,,,,
+458,HSBC,Details,Construction,Record Details of the Building Warranty,Warranty details ,17,1,Single Select inc Add Option,"""Other (Describe)"" Option Available ""Not Known"" Option Available","NHBC, Zurich, Building LifePlans, Build-Zone, Checkmate / Castle 10, Premier Guarantee, LABC, HAPM, Global Home Warranties, CRL 10, FMB = Build Assure, Aedis, Capital, ICW, Advantage HCI, Protek, Ark, ABC+, Foundation 15, Hallmark, One Guarantee, BuildCare, Q Policy – Residential, Q Policy – Bespoke, Architect Certificate, Other Professional Certificate, None",,"447 = ""Yes"" OR 450 = ""Yes""","447, 450","459, 460, 9044, 9045",,,,,,,
+459,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"458 IN (NHBC, Zurich, Building LifePlans, Build-Zone, Checkmate / Castle 10, Premier Guarantee, LABC, Global Home Warranties, FMB = Build Assure, Aedis, ICW, Advantage HCI, Protek, Ark, ABC+, One Guarantee, Q Policy – Residential, Q Policy – Bespoke)",458,,"6.2.1 = Yes,
+6.2.2 = ID458",,,,,,
+460,HSBC,Details,Construction,Does the development comprise a maximum of 10 units?,More than 10 units?,19,1,Yes/No,,,,"458 IN ( Architect Certificate, Other Professional Certificate)",458,"461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 9043, 9059",,,,,,,
+461,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"460 = ""Yes"" & 142 = ""Channel Islands""","460, 142",,"6.2.1 = Yes,
+6.2.2 = We understand that the property will have a Professional Consultant Certificate.",,,,,,
+462,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"460 = ""Yes"" & 142 <> ""Channel Islands""","460, 142",,"6.2.1 = Yes,
+6.2.2 = We understand that the property will have a Professional Consultant Certificate. This should be confirmed by legal advisers.",,,,,,
+463,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"460 = ""No"" & 142 = ""Channel Islands""","460, 142",,"6.2.1 = No,
+8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+464,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"460 = ""No"" & 142 <> ""Channel Islands""","460, 142",,"6.2.1 = No,
+9.1.1 = No,
+9.1.2 = In accordance with the Lender’s policy, Professional Consultant Certificates are not considered acceptable for larger developments.",,,,,,
+465,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"458 IN (HAPM, CRL 10, Capital, Foundation 15, Hallmark, BuildCare, Other (Describe)) & 142 = ""Channel Islands""","458, 142",,"6.2.1 = No,
+8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+466,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"458 IN (HAPM, CRL 10, Capital, Foundation 15, Hallmark, BuildCare, Other (Describe)) & 142 <> ""Channel Islands""","458, 142",,"6.2.1 = No,
+9.1.1 = No,
+9.1.2 = We understand that the property does not have a building warranty recognised as acceptable to the Lender.",,,,,,
+467,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"458 = ""Not Known""& 142 = ""Channel Islands""","458, 142",,"6.2.1 = No,
+8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+468,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"458 = ""Not Known""& 142 <> ""Channel Islands""","458, 142",,"6.2.1 = Yes,
+6.2.2 = Details of the building warranty are not known. It is assumed that an acceptable warranty is in place. Legal advisors to confirm.",,,,,,
+469,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"458 = ""None""& 142 = ""Channel Islands""","458, 142",,"6.2.1 = No,
+8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+470,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"458 = ""None""& 142 <> ""Channel Islands""","458, 142",,"6.2.1 = No,
+9.1.1 = No,
+9.1.2 = We understand that the property does not have a building warranty and is therefore outside lending policy.",,,,,,
+471,HSBC,Details,Construction,Was the Disclosure Form seen and taken into account?,DIF seen?,9,1,Yes/No,,,,"447 = ""Yes""",447,"472, 473, 474, 475, 476, 477, 478, 479",,,,,,,
+472,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"471 = ""No""& 142 = ""Channel Islands""","471, 142",,"6.3.1 = Y,
+6.3.2 = Date of Inspection (dd/mm/yyyy),
+6.3.3 = The question has been answered Yes to enable report sign off. The UK Finance Disclosure Form is not used in the Channel Islands.",,,,,,
+473,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"471 = ""No""& 142 <> ""Channel Islands"" & 113 = ""Remortgage""&  452 = ""Self-Build/Custom Build""","471, 142, 113, 452",,"6.3.2 = Date of Inspection (dd/mm/yyyy),
+6.3.3 = This is a ‘self build’ property built by the owner who will be occupying the property. A Disclosure Form is not required.",,,,,,
+474,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"471 = ""No""& 142 <> ""Channel Islands"" & 113 <> ""Remortgage""&  LENDER <> ""First Direct""","471, 142, 113",,"Allow report to be saved but do not allow sign off (overwrite 9.2.1, 9.2.2, 9.2.5, 9.3.1 = “Blank”).",,,,,,
+475,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"471 = ""No""& 142 <> ""Channel Islands"" & 113 = ""Remortgage""&  452 <> ""Self-Build/Custom Build"" & LENDER <> ""First Direct""","471, 142, 113, 452",,"Allow report to be saved but do not allow sign off (overwrite 9.2.1, 9.2.2, 9.2.5, 9.3.1 = “Blank”).",,,,,,
+476,HSBC,Details,Construction,ALERT,,0,0,,,,,"471 = ""No""& 142 <> ""Channel Islands"" & 113 <> ""Remortgage""&  LENDER = ""First Direct""","471, 142, 113",,,,,DO NOT submit report without DIF (Disclosure of Incentives Form) unless you have consent from HSBC. Contact: pure.admin@sdlsurveying.co.uk.,,Pop Up,
+477,HSBC,Details,Construction,ALERT,,0,0,,,,,"471 = ""Yes""",471,,,,,Photo prompt: Disclosure of Form,,Pop Up,
+478,HSBC,Details,Construction,Record the date of the Disclosure Form,Date of DIF?,12,1,Yes/No,,,,"471 = ""Yes""",471,,,,,,,,
+479,HSBC,Details,Construction,Any Incentive(s) notified?,Incentives?,11,0,Yes/No,,,,"471 = ""Yes""",471,"480, 481, 482",,,,,,,
+480,HSBC,Details,Construction,Record details of Incentive(s). Sales incentives include:,Details of Incentives?,22,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available","The payment of stamp duty relating to the property, The provision of conveyancing services, A deposit amount, Cash sum, The provision of white goods, The provision of curtains, The provision of carpets",,"479 = ""Yes""",479,481,,,,,,,
+481,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"479 = ""Yes""","479, 480",,6.3.3 = Sales incentives are believed to include ID480 Legal adviser to confirm.,,,,,,
+482,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"479 = ""No""",479,,6.3.3 = A Disclosure Form was reviewed by the surveyor. No sales incentives are included in the sale and the lender’s legal adviser should be required to confirm in accordance with the UK Finance handbook.,,,,,,
+483,HSBC,Details,Construction,Record Details of the Building Warranty:,Warrenty details,16,1,Single Select inc Add Option,"""Other (Describe)"" Option Available ""Not Known"" Option Available","NHBC, Zurich, Building LifePlans, Build-Zone, Checkmate / Castle 10, Premier Guarantee, LABC, HAPM, Global Home Warranties, CRL 10, FMB – Build Assure, Aedis, Capital, ICW, Advantage HCI, Protek, Ark, ABC+, Foundation 15, Hallmark, One Guarantee, BuildCare, Q Policy - Residential, Q Policy – Bespoke, Architect Certificate, Other Professional Certificate",,"450 = ""Yes""",450,"484, 485, 490, 491, 492, 493, 494, 495, 9046",,,,,,,
+484,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"483 IN (NHBC, Zurich, Building LifePlans, Build-Zone, Checkmate / Castle 10, Premier Guarantee, LABC, Global Home Warranties, FMB = Build Assure, Aedis, ICW, Advantage HCI, Protek, Ark, ABC+, One Guarantee, Q Policy – Residential, Q Policy – Bespoke)",483,,"6.2.1 = Yes, 6.2.2 = ID483",,,,,,
+485,HSBC,Details,Construction,Does the development comprise a maximum of 10 units?,Less than 10 units?,19,1,Yes/No,,,,"483 IN ( Architect Certificate, Other Professional Certificate)",483,"486, 487, 488, 489",,,,,,,
+486,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"485 = ""Yes"" & 142 = ""Channel Islands""","485, 142",,"6.2.1 = Yes, 6.2.2 = We understand that the property will have a Professional Consultant Certificate.",,,,,,
+487,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"485 = ""Yes"" & 142 <> ""Channel Islands""","485, 142",,"6.2.1 = Yes, 6.2.2 = We understand that the property will have a Professional Consultant Certificate. This should be confirmed by legal advisers.",,,,,,
+488,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"485 = ""No"" & 142 = ""Channel Islands""","485, 142",,"6.2.1 = No, 8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+489,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"485 = ""No"" & 142 <> ""Channel Islands""","485, 142",,"6.2.1 = No, 9.1.1 = No, 9.1.2 = In accordance with the Lender’s policy, Professional Consultant Certificates are not considered acceptable for larger developments.",,,,,,
+490,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"483 IN (HAPM, CRL 10, Capital, Foundation 15, Hallmark, BuildCare, Other (Describe)) & 142 = ""Channel Islands""","483, 142",,"6.2.1 = No, 8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+491,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"483 IN (HAPM, CRL 10, Capital, Foundation 15, Hallmark, BuildCare, Other (Describe)) & 142 <> ""Channel Islands""","483, 142",,"6.2.1 = No, 9.1.1 = No, 9.1.2 = We understand that the property does not have a building warranty recognised as acceptable to the Lender.",,,,,,
+492,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"483 = ""Not Known""& 142 = ""Channel Islands""","483, 142",,"6.2.1 = No, 8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+493,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"483 = ""Not Known""& 142 <> ""Channel Islands""","483, 142",,"6.2.1 = Yes, 6.2.2 = Details of the building warranty are not known. It is assumed that an acceptable warranty is in place. Legal advisors to confirm.",,,,,,
+494,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"483 = ""None""& 142 = ""Channel Islands""","483, 142",,"6.2.1 = No, 8.5.2 = The property is located in the Channel Islands, an acceptable warranty or professional consultants’ certificate is not required.",,,,,,
+495,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"483 = ""None""& 142 <> ""Channel Islands""","483, 142",,"6.2.1 = No, 9.1.1 = No, 9.1.2 = We understand that the property does not have a building warranty and is therefore outside lending policy.",,,,,,
+496,HSBC,Details,Construction,Any signs of significant alterations/extensions to the property over and above the conversion works?,Alterations/Extensions,22,1,Yes/No,,,,"450 = ""Yes"" & 149 = ""Converted""","450, 149","498, 499, 502",,,,,,,
+497,HSBC,Details,Construction,Any signs of significant alterations/extensions to the property?,Alterations/Extensions,22,1,Yes/No,,,,"450 = ""Yes"" & 149 = ""Purpose Built""","450, 150","498, 499, 502",,,,,,,
+498,HSBC,Details,Construction,Alterations include:,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","a single storey rear extension, a two storey rear extension, a single storey side extension, a two storey side extension, a garage extension, a conservatory extension, the removal of internal load bearing walls, the removal of chimney breast(s), an internal reconfiguration of the habitable space, a loft conversion into habitable space, a garage conversion into habitable space, a basement conversion into habitable space",,"496 = ""Yes"" OR 497 = ""Yes""","450, 151","500, 501",,,,,,,
+499,HSBC,Details,Construction,Do these works appear to have been carried out within the last 10 years?,Within 10 years?,16,1,Yes/No,,,,"496 = ""Yes"" OR 497 = ""Yes""","450, 152","500, 501",,,,,,,
+500,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"499 = ""Yes""","450, 153",,"3.2.1 = Yes
+
+3.2.2 = Alterations include ID498. These works appear to have been carried out within the last 10 years.",,,,,,
+501,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"499 = ""No""","450, 154",,"3.2.1 = Yes
+
+3.2.2 = Alterations include ID498. These works do not appear to have been carried out within the last 10 years.",,,,,,
+502,HSBC,Details,Construction,Additional Wording for Section 7 – Legal Matters,Legal Matters?,14,1,Single Select inc Add Option,"""Other (Describe)"" Option Available","none, alteration/extension works do not appear to comply with Building Regulation/Planning requirements and have therefore been disregarded for the purposes of this report",,"496 = ""Yes"" OR 497 = ""Yes""","450, 155",503,,,,,,,
+503,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"502 <> ""None""","450, 156, 502",,"7.4.1 = Yes
+
+7.4.2 = ID502",,,,,,
+504,HSBC,Details,Construction,"Is the property in need of extensive renovation, i.e. could not reasonably be lived in whilst works in progress?",Renovation required?,20,1,Yes/No,,,,"450 = ""No""","450, 157",9047,,,,,,,
+505,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"504 = ""Yes""","450, 158",,9.1.1 = No & 9.1.2 = We are unable to recommend the property as suitable mortgage security due to the extent of renovation work required.,,,,,,
+506,HSBC,Details,Construction,Any signs of significant alterations/extensions to the property over and above the conversion works?,Alterations/Extensions,22,1,Yes/No,,,,"450 = ""No"" &  149 = ""Converted""","450, 159","508, 509, 512",,,,,,,
+507,HSBC,Details,Construction,Any signs of significant alterations/extensions to the property?,Alterations/Extensions,22,1,Yes/No,,,,"450 = ""No"" &  149 = ""Purpose Built""","450, 160","508, 509, 512",,,,,,,
+508,HSBC,Details,Construction, Alterations include:,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available","a single storey rear extension, a two storey rear extension, a single storey side extension, a two storey side extension, a garage extension, a conservatory extension, the removal of internal load bearing walls, the removal of chimney breast(s), an internal reconfiguration of the habitable space, a loft conversion into habitable space, a garage conversion into habitable space, a basement conversion into habitable space",,"506 = ""Yes"" OR 507 = ""Yes""","450, 161","510, 511",,,,,,,
+509,HSBC,Details,Construction,Do these works appear to have been carried out within the last 10 years?,Within 10 years?,16,1,Yes/No,,,,"506 = ""Yes"" OR 507 = ""Yes""","450, 162","510, 511",,,,,,,
+510,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"509 = ""No""","450, 163, 508",,"3.2.1 = Yes
+3.2.2 = Alterations include ID508. These works do not appear to have been carried out within the last 10 years.",,,,,,
+511,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"509 = ""Yes""","450, 164, 508",,"3.2.1 = Yes
+3.2.2 = Alterations include ID508. These works appear to have been carried out within the last 10 years.",,,,,,
+512,HSBC,Details,Construction,Additional Wording for Section 7 – Legal Matters,Legal Matters?,14,1,Single Select inc Add Option,"""Other (Describe)"" Option Available","none, alteration/extension works do not appear to comply with Building Regulation/Planning requirements and have therefore been disregarded for the purposes of this report",,"506 = ""Yes"" OR 507 = ""Yes""","450, 165",513,,,,,,,
+513,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"512 <> ""None""",512,,"7.4.1 = Yes
+
+7.4.2 = ID512",,,,,,
+514,HSBC,Details,Construction,Please select the appropriate construction type for the property’s main walls:,Main walls construction,23,1,Single Select inc Add Option,"""Other (Describe)"" Option Available","Solid Brick, Solid Block, Solid Stone, Cavity Masonry, Pre-1900 Historic Timber Frame, Timber Frame or Kit Build, In-Situ Concrete, PRC (Prefabricated Reinforced Concrete), LPS (Large Panel System), Other Concrete, Bungaroosh, Steel Framed, MMC (Modern Method of Construction), Local Clay Lump Materials",,Always,,"520, 521, 522, 523, 526, 551, 559, 560, 567, 568, 571, 581, 582, 597, 598, 608",,,,,,,
+515,HSBC,Details,Construction,Are there any significant areas of single skin brickwork…,Single skin brcikwork?,22,1,Yes/No,,,,Always,,516,,,,,,,
+516,HSBC,Details,Construction,Approximate percentage of single skin walling,% Of single skin,16,1,Number,,,,"515 = ""Yes""",515,"517, 518, 9048",,,,,,,
+517,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,516 > 49,516,,"3.1.1 = No & 3.1.2 = No
+3.1.3 = More than 50% of the external wall area is of single skin construction
+9.1.1 = No
+9.1.2 = More than 50% of the external wall area is of single skin construction",,,,,,
+518,HSBC,Details,Construction,"Is this considered to be incidental to the main structure, e.g. infill panels, a covered side passageway or a small single storey addition?",Incidental to structure?,24,1,Yes/No,,,,516 < 50,516,"519, 9049",,,,,,,
+519,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"518 = ""No""",518,,"3.1.1 = Yes & 3.1.2 = Yes
+3.1.3 = A proportion of the external wall area (less than 50%) is of single skin construction
+8.3.1 = Yes & 8.3.1.4 = Yes
+8.3.2 = A proportion of the external wall area (less than 50%) is of single skin construction. A structural engineer’s report, in accordance with BRE guidelines, is required to ascertain the structural stability and condition of the property",,,,,,
+520,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"514 = ""Solid Brick""",514,,3.1.1 = yes & 3.1.2 No,,,,,,
+521,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"514 = ""Solid Stone""",514,,3.1.1 = yes & 3.1.2 No,,,,,,
+522,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"514 = ""Cavity Masonary """,514,,3.1.1 = yes & 3.1.2 No,,,,,,
+523,HSBC,Details,Construction,Is the property of substantial timber frame with solid (220mm) brick infill with no significant repair issues?,Brick Infill?,13,1,Yes/No,,,,"514 = ""Historic Timber """,514,"524, 525, 9056",,,,,,,
+524,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"523 = ""Yes""",523,,"3.1.1 = Yes
+3.1.2 = No",,,,,,
+525,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"523 = ""No""",523,,"3.1.1 = No
+3.1.2 = No
+3.1.3 = The property is of lesser quality historic timber frame construction.
+9.1.1 = No
+9.1.2 = The property is of a type of historic timber frame construction that is unsuitable for the bank’s lending purposes.",,,,,,
+526,HSBC,Details,Construction,Identify type if known,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","Post 1970 timber frame, 1950–70 timber frame, 1900–50 timber frame, Kit Build",,"514 = ""Timber Frame or Kit Build """,514,"527, 535, 528, 533, 534, 535, 536, 544, 545, 9059, 9073",,,,,,,
+527,HSBC,Details,Construction,Is there evidence of retrospective cavity fill insulation?,Retrospective cavity fill,25,1,Yes/No,,,,"526 = ""Post 1970 timber frame"" OR (526 = ""1950–70 timber frame"" & 142 = ""Scotland"")","526, 142","528, 529",,,,,,,
+528,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,527 = Yes,"527, 526",,"3.1.1 = Yes & 3.1.2 = No
+9.1.1 = No
+9.1.2 = The property is of ID526 timber frame construction. There is evidence of retrospective cavity fill insulation having been installed which renders the property unsuitable for the bank’s lending purposes.",,,,,,
+529,HSBC,Details,Construction,Is the property clad with a masonry outer leaf?,Masonry outer leaf?,19,1,Yes/No,,,,527 = No,527,"530, 531, 532, 533, 534",,,,,,,
+530,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,529 = Yes,529,,3.1.1 = Yes & 3.1.2 = No,,,,,,
+531,HSBC,Details,Construction,Please enter external wall finish:,External wall finish,20,1,Text,"""Other (Describe)"" Option Available",,,529 = No,529,,,,,,,,
+532,HSBC,Details,Construction,Are you satisfied the property meets the core lending requirement of being readily saleable and mortgageable?,Readily saleable?,17,1,Yes/No,,,,529 = No,529,"533, 534, 9057",,,,,,,
+533,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,532 = Yes,"532, 526, 529",,"3.1.1 = No & 3.1.2 = No
+3.1.3 = The property is of ID526 timber frame construction with ID529 external finish.",,,,,,
+534,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,532 = No,"532, 526, 529",,"3.1.1 = No & 3.1.2 = No
+3.1.3 = The property is of ID526 timber frame construction with ID529 external finish.
+9.1.1 = No
+9.1.2 = The property is of ID526 timber frame construction and is not considered to be readily saleable or mortgageable, making it unsuitable for the bank’s lending purposes.",,,,,,
+535,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"526 = ""1950–70 timber frame"" & 142 <> ""Scotland","526, 142, 526",,"3.1.1 = No & 3.1.2 = No
+3.1.3 = The property is of ID526 timber frame construction.
+9.1.1 = No
+9.1.2 = The property is of ID526 construction and is not acceptable against lending policy, making it unsuitable for the bank’s lending purposes.",,,,,,
+536,HSBC,Details,Construction,Can you identify the kit type?,Kit Type?,9,0,Yes/No,,,,"526 = ""Kit Build""",526,"537, 541",,,,,,,
+537,HSBC,Details,Construction,Select the kit type:,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available","Huf Haus, Potton, Skandia-Hus, Border Oak, Colt / Guildway, Bulk timber kit form",,536 = Yes,536,"538, 544, 539, 540, 542, 543",,,,,,,
+538,HSBC,Details,Construction,Are you satisfied the property meets the core lending requirement of being readily saleable and mortgageable?,Readily saleable?,17,1,Yes/No,,,,"537 IN (Huf Haus, Potton, Skandia-Hus, Border Oak, Colt / Guildway)",537,"539, 540, 541, 9060",,,,,,,
+539,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,538 = Yes,"538, 537",,"3.1.1 = No  
+3.1.2 = No  
+3.1.3 = The property is believed to be of kit built form, provided by ID537.",,,,,,
+540,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,538 = No,"538, 537",,"3.3.1 = No  
+3.1.2 = No  
+3.1.3 = The property is believed to be of kit built form, provided by ID537.  
+9.1.1 = No  
+9.1.2 = The property is believed to be of kit built form, provided by ID537. Condition and saleability factors render the property unsuitable for the bank’s lending purposes.  ",,,,,,
+541,HSBC,Details,Construction,Do you consider the property to be of special architectural merit and/or have long term durability?,Special Merit?,14,1,Yes/No,,,,"536 = No or 537 IN (Bulk timber kit form, Other (Describe))","536, 537","542, 543, 9061, 9062",,,,,,,
+542,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,541 = Yes,"541, 537",,"3.1.1 = No  
+3.1.2 = No  
+3.1.3 = The property is believed to be of kit built form, provided by ID537/The property is of an undetermined kit built form.  
+8.3.1 = Yes & 8.3.2 = Yes  
+8.5.1 = Yes & 8.5.2 = The property is of an ID537 kit built form which is seen to have suitable potential for recommendation for mortgageable purposes.   ",,,,,,
+543,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,541 = No,"541, 537",,"3.1.1 = No & 3.1.2 = No  
+3.1.3 = The property is believed to be of kit built form, provided by ID537/The property is of an undetermined kit built form.  
+9.1.1 = No  
+9.1.2 = The property is of a kit built form which is deemed to be unsuitable for the bank’s lending purposes.  ",,,,,,
+544,HSBC,Details,Construction,The property construction is,Construction type,17,0,Text,"""Other (Describe)"" Option Available",,,526 = Other ,526,"548, 550",,,,,,,
+545,HSBC,Details,Construction,Is the wall construction considered to be a standard/conventional type?,Standard wall construct?,24,1,Yes/No,,,,526 = Other ,526,"546, 550",,,,,,,
+546,HSBC,Details,Construction,Does the lender consider this type of wall construction as restricted for lending?,Construction restricted?,24,1,Yes/No,,,,545 = Yes,545,"547, 548, 549",,,,,,,
+547,HSBC,Details,Construction,Please provide a brief description as to why:,Why restricted...,17,1,Text,"""Other (Describe)"" Option Available",,,546 = Yes,546,,,,,,,,
+548,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,546 = Yes,"546, 544",,"3.1.1 = Yes & 3.1.2 = Yes  
+3.1.3 = The property construction is ID544.",,,,,,
+549,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,546 = No,546,,3.1.1 = Yes & 3.1.2 = No  ,,,,,,
+550,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,545 = No,"545, 544",,"3.1.1 = No & 3.1.2 = Yes  
+3.1.3 = The property construction is ID544.",,,,,,
+551,HSBC,Details,Construction,Select in-situ type?,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available, ""Not Known"" Option Available","Laing Easiform, Wimpey No Fines, Mowlem",,514 = In-Situ Concrete,514,"552, 553, 554, 555, 556, 557, 558, 9040",,,,,,,
+552,HSBC,Details,Construction,Is the property of special merit with good sustainable resale potential?,Special Merit?,14,1,Yes/No,,,,"551 IN (Describe, Not Known)",551,"553, 554, 9063, 9064",,,,,,,
+553,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,552 = No,"551, 552",,"3.1.1 = No & 3.1.2 = No
+3.1.3 = The property is of an ID551 type of in-situ poured concrete construction.
+9.1.1 = No
+9.1.2 = The property is of in-situ concrete construction with limited marketability and is unsuitable for mortgage lending purposes.",,,,,,
+554,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,552 = Yes,"551, 552",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property is of an ID551 type of in-situ poured concrete construction.
+8.3.1 = Yes & 8.3.1.4 = Yes
+8.3.2 = A suitable structural engineer's report, in accordance with BRE guidelines, is required to ascertain the structural stability and condition of the property.",,,,,,
+555,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,551 = Laing Easiform & 440 >1944,"440, 551",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property is of post-1945 Laing Easiform in-situ concrete construction.",,,,,,
+556,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,551 = Laing Easiform & 440 <1945,"440, 551",,"3.1.1 = No & 3.1.2 = No
+3.1.3 = The property is of pre-1945 Laing Easiform in-situ concrete construction.
+9.1.1 = No
+9.1.2 = The property is of Laing Easiform construction, built pre-1945, and accordingly is considered unacceptable for mortgage purposes.",,,,,,
+557,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,551 = Wimpey No Fines,551,,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property is of Wimpey No Fines in-situ concrete construction.",,,,,,
+558,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,551 = Mowlem,551,,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property is of Mowlem in-situ concrete construction.",,,,,,
+559,HSBC,Details,Construction,PRC type:,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available, ""Not Known"" Option Available","Airey, Boot, Boswell, Butterly, Blackburn, Cambar, Cornish, Dorran, Dyke, Gregory, Hamish Cross, Hawksley, Lilleshall, Lindsay, Myton, Newland, Orlit, Parkinson, Reema Hollow Panel, Schindler Hawksley SGS, Smith, Stent, Stonecrete, Stour, Tarran, Tee-Beam, Underdown, Unitroy, Unity, Waller, Wates, Wessex, Whitson-Fairhurst, Winget, Woolaway",,514 = PRC (Prefabricated Reinforced Concrete),514,"560, 561, 562, 9066",,,,,,,
+560,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,514 = PRC (Prefabricated Reinforced Concrete),"514 , 559",,"3.1.1 = No
+3.1.2 = Yes
+3.1.3 = The property is a ID559 PRC construction type.",,,,,,
+561,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,559 = Cambar,559,,"3.1.2 = No (overrides previous entry)
+9.1.1 = No
+9.1.2 = The property is of Cambar PRC construction type and the property is therefore considered unsuitable for mortgage security.",,,,,,
+562,HSBC,Details,Construction,Has the property been repaired in accordance with an approved PRC Homes Ltd Scheme?,PRC Homes Repair scheme,23,1,Single Select,,"Yes (subject only), Yes (all in same block), No, Unable to ascertain, Other Repair Scheme",,559 <> Cambar,559,"563, 564, 565, 566, 9067, 9068, 9069",,,,,,,
+563,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,562 = Yes (subject only),562,,"3.1.2 = No (overrides previous entry)
+9.1.1 = No
+9.1.2 = The property is of a PRC construction type designated as defective under the Housing Defect Act 1984 and Housing Act 1985. No approved repair scheme is understood to have been undertaken on the other properties in the structural block and the property is therefore considered unsuitable for mortgage security.",,,,,,
+564,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,562 = Yes (all in same block),562,,7.4.1 = Y & 7.4.2 = The property is of a PRC construction type designated as defective under the Housing Defect Act 1984 and Housing Act 1985. It is not known as to whether the property and/or those in the same structural block have been repaired in accordance with an approved PRC Homes Ltd repair scheme. This should be checked by the Legal Advisor and referred back to the valuer.,,,,,,
+565,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"562 IN (Unable to ascertain, Other Repair Scheme)",562,,7.4.1 = Y & 7.4.2 = The property is of a PRC construction type designated as defective under the Housing Defect Act 1984 and Housing Act 1985. A PRC Homes Ltd approved repair scheme is understood to have been undertaken on the property and other properties in the structural block. This should be confirmed by the Legal Advisor and referred back to the valuer.,,,,,,
+566,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,562 = No,562,,"3.1.2 = No (overrides previous entry)
+9.1.1 = No
+9.1.2 = The property is of a PRC construction type designated as defective under the Housing Defect Act 1984 and Housing Act 1985. No approved repair scheme is understood to have been undertaken on the property and it is therefore considered unsuitable for mortgage security.",,,,,,
+567,HSBC,Details,Construction,LPS type:,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available, ""Not Known"" Option Available",List Of Types…,,514 = LPS (Large Panel System),514,"569, 570",,,,,,,
+568,HSBC,Details,Construction,Are you entirely satisfied with condition and saleability of the property?,Satisfied with saleabilty,25,1,Yes/No,,,,514 = LPS (Large Panel System),514,"569, 570, 9070, 9071",,,,,,,
+569,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,568 = Yes,"567, 568",,"3.1.1 = No & 3.1.2 = Yes  
+3.1.3 = The property is a ID567 LPS construction type.  
+8.3.1 = Yes & 8.3.1.4 = Yes  
+8.3.2 = The property is constructed with concrete panels and is classified as a Large Panel System. An engineer’s report is required to confirm that the property is in satisfactory structural condition.  ",,,,,,
+570,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,568 = No,"567, 568",,"3.1.1 = No & 3.1.2 = No  
+3.1.3 = The property is a ID567 LPS construction type.  
+9.1.1 = No  
+9.1.2 = The property is constructed with concrete panels and is classified as a Large Panel System with limited marketability making it unsuitable for mortgage lending purposes.  ",,,,,,
+571,HSBC,Details,Construction,Select Type:,,0,0,Single Select,,"Modern concrete frame block of flats, HACC, Other",,514 = Other Concrete  (Incl HACC),514,"572, 573, 574, 575, 9072",,,,,,,
+572,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,571 = Modern concrete frame block of flats,571,,3.1.1 = Yes & 3.1.2 = No,,,,,,
+573,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,571 = HACC,571,,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = High Alumina Cement concrete construction.
+7.4.1 = Yes
+7.4.2 = High Alumina Cement may have been used in this building. The conveyancer should make enquiries with the local authority and managing company to determine this. If the use of high alumina cement is confirmed, details of any structural examinations carried out should be obtained and referred back to the surveyor prior to the release of the advance.",,,,,,
+574,HSBC,Details,Construction,The property construction is:,Construction type,17,0,Text,"""Other (Describe)"" Option Available",,,571 = Other,571,"578, 580",,,,,,,
+575,HSBC,Details,Construction,Is the wall construction considered to be a standard/conventional type?,Standard wall construct?,24,1,Yes/No,,,,571 = Other,571,"576, 580",,,,,,,
+576,HSBC,Details,Construction,Does the lender consider this type of wall construction as restricted for lending?,Construction restricted?,24,1,Yes/No,,,,575 = Yes,575,"576, 577, 578",,,,,,,
+577,HSBC,Details,Construction,Please provide a brief description as to why:,Why restricted...,17,1,Text,"""Other (Describe)"" Option Available",,,576 = Yes,576,,,,,,,,
+578,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,576 = Yes,"576, 574",,"3.1.1 = Yes & 3.1.2 = Yes
+3.1.3 = ID574.",,,,,,
+579,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,576 = No,576,,3.1.1 = Yes & 3.1.2 = No,,,,,,
+580,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,575 = No,"574, 574",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = ID574",,,,,,
+581,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,514 = Bungaroosh,514,,3.1.1 = No & 3.1.2 = No3.1.3 = The property is of Bungaroosh construction.9.1.1 = No9.1.2 = The property is of Bungaroosh construction. This is an unacceptable building material for any structural walls.,,,,,,
+582,HSBC,Details,Construction,Construction/property type:,Construction type,17,0,Single Select,,"Modern block of flats, Low rise lightweight steel frame (e.g. house), BISF House, Other steel frame",,514 = Steel Frame,514,"583, 584, 585, 586, 587, 588, 9074",,,,,,,
+583,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,582 = BISF House,582,,"3.1.1 = N
+3.1.2 = Y
+3.1.3 = BISF steel frame
+9.1.1 = No
+9.1.2 = The property is of BISF construction which is unsuitable for HSBC lending.",,,,,,
+584,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,582 = Modern Block Of Flats,582,,"3.1.1 = Y
+3.1.2 = N",,,,,,
+585,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,582 = Low rise lightweight steel frame (e.g. house),582,,"3.1.1 = Y
+3.1.2 = N
+3.1.3 = Low rise/lightweight steel frame construction",,,,,,
+586,HSBC,Details,Construction,Is there evidence of retrospective cavity fill insulation?,Retrospective cavity fill,25,1,Yes/No,,,,"582 In (Modern Block Of Flats, Low rise lightweight steel frame (e.g. house))",582,"595, 9058, 9075",,,,,,,
+587,HSBC,Details,Construction,State the type of steel framed construction (if known):,Steel framed type,17,1,Single Select,"""Not Known"" Option Available","5M, Arcal, Arrowhead, Athol, Birmingham Corp, Blackburn, Braithwaite, British Housing, British Steel Sure Build, Calder Steel, Comes, Coventry Corp, Craig, Crane, Cyrden Cussins, Dennis, Dennis Pulton, Dennis Wild, Discus, Dolronco, Enegroup Volumetric System, Falkner Nuttall, Fincast, Gatehead, Gee Walker & Slater, Hawthorn Leslie, Hilcon, Hitchen, Homeville, Howard, Keyhouse Unibuilt, Leeds Corp, Livett Cartwright, Lowton Cubitt, Metek Light, Mestec Modern, Nissen Petren, Open System Building, Preweild, Pyrocol, RBM Volumetric, Riley, SF1 (Inclutex), Spaceway, Steane, Steward & Lloyd, Surebuild, Telford, Thorncliffe, Trusteel 3M, Trusteel Mk 1/2",,582 = Other Steel Frame,582,"588, 589, 590, 591, 592, 593, 594, 9077",,,,,,,
+588,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,582 = Other Steel Frame,"582, 587",,"3.1.1 = No & 3.1.2 = Yes
+
+3.1.3 = Steel frame construction ID587",,,,,,
+589,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"587 IN (5M, Arcal, Arrowhead, Athol, Birmingham Corp, Blackburn, Braithwaite, British Housing, Comes, Coventry Corp, Craig, Crane, Cyrden Cussins, Dennis, Dennis Pulton, Dennis Wild, Discus, Dolronco,  Falkner Nuttall, Fincast, Gatehead, Gee Walker & Slater,  Hilcon, Hitchen, Homeville, Howard, Keyhouse Unibuilt, Leeds Corp, Livett Cartwright, Lowton Cubitt,  Nissen Petren, Open System Building, Preweild, Pyrocol, RBM Volumetric, Riley, SF1 (Inclutex), Spaceway, Steane, Steward & Lloyd,  Telford, Thorncliffe,  Trusteel Mk 1/2)",587,,"9.1.1 = No
+
+9.1.2 = The property is of ID587 steel frame which is not suitable for mortgage purposes.",,,,,,
+590,HSBC,Details,Construction,Is there an acceptable EWS form in place?,EWS1?,5,1,Single Select,,"Yes, No, N/A",,587 = Enegroup Volumetric System,587,"591, 593, 9078",,,,,,,
+591,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,590 = No,"587 ,590",,"9.1.1 = No
+
+9.1.2 = The property is of ID587 steel frame without an acceptable EWS1 form and not suitable for mortgage purposes.",,,,,,
+592,HSBC,Details,Construction,Is the property clad with a masonry outer leaf,Masonry outer leaf?,19,1,Yes/No,,,,"587 IN (Calder Steel, Hawthorn Leslie,  Metek Light, Mestec Modern)",587,"593, 594, 9079",,,,,,,
+593,HSBC,Details,Construction,Is there evidence of retrospective cavity fill insulation?,Retrospective cavity fill,25,1,Yes/No,,,,"590 = (Yes, N/A) OR 592 = Yes OR 587 IN (British Steel Sure Build, Surebuild, Trusteel 3M)","590, 592, 587","595, 596, 9075, 9076",,,,,,,
+594,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,592 = No ,"587, 592",,9.1.1 = No & 9.1.2 = The property is of ID587 steel frame construction without masonry outer leaf.,,,,,,
+595,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,593 = Yes OR 586 = Yes,"586, 593",,"9.1.1 = No
+
+9.1.2 = There is evidence of retrospective cavity fill insulation having been installed to the steel frame which renders the property unsuitable for mortgage purposes.",,,,,,
+596,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,593 = No,593,,"8.3.1 = Yes & 8.3.1.4 = Yes
+
+8.3.2 = Obtain a report from a structural engineer with regard to the structural condition of the steel frame based on an intrusive inspection and carry out any recommendations under professional supervision.",,,,,,
+597,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,514 = Solid Brick,514,,3.1.1 = Yes & 3.1.2 = No,,,,,,
+598,HSBC,Details,Construction,Can you identify the type/method of MMC construction?,Type of MMC,11,1,Single Select inc Add Option,"""Other (Describe)"" Option Available, ""Not Known"" Option Available","Volumetric, Panelised, Hybrid, Sub-assemblies and components, Site-based, Moda – Precast concrete, Insulated Concrete Formwork (ICF)",,514 = MMC (Modern Method of Construction),514,"599, 601, 602, 603, 604, 606, 607, 9080",,,,,,,
+599,HSBC,Details,Construction,Is a suitable warranty available?,Warrenty available?,19,1,Single Select,,"Yes, No, Not known, Not required (>10 years)",,"598 IN (Volumetric, Panelised, Hybrid, Sub-assemblies and components, Site-based)",598,"600, 603, 604, 605, 9081, 9082, 9083",,,,,,,
+600,HSBC,Details,Construction,Are you satisfied that the property is readily saleable and that the flood risk is acceptable to the lender?,Readily saleable?,17,1,Single Select,,"Yes, No – Flooding concerns, No – Saleability concerns, No – Flood & Saleability concerns",,599 = Yes,599,"601, 602",,,,,,,
+601,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,600 = Yes,"600, 598",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property comprises ID598 form of MMC.
+7.4.1 = Yes
+7.4.2 = The property comprises ID598 form of MMC and we are informed that suitable warranty provision is in place. This should be confirmed by the legal advisor and referred to the underwriters for consideration.",,,,,,
+602,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"600 IN (No – Flooding concerns, No – Saleability concerns, No – Flood & Saleability concerns)","600, 598",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property comprises ID598 form of MMC.
+9.1.1 = No
+9.1.2 = The property comprises ID598 form of MMC. The property is unacceptable and cannot be considered to be suitable mortgage security due to ID600 and so is unsuitable security for the Bank’s mortgage lending purposes.",,,,,,
+603,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,599 = No,"598 ,599",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property comprises ID598 form of MMC.
+9.1.1 = No
+9.1.2 = The property comprises ID598 form of MMC and we are informed that no suitable warranty provision is in place. The property is therefore unacceptable security for lending.",,,,,,
+604,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,599 = Not known,"598 ,599",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property comprises ID598 form of MMC.
+9.1.1 = No
+9.1.2 = The property comprises ID598 form of MMC and we are unaware as to whether a suitable warranty provision is in place. Until this can be ascertained, the property cannot be considered to be suitable mortgage security.",,,,,,
+605,HSBC,Details,Construction,Are you satisfied that the property is readily saleable and that the flood risk is acceptable to the lender?,Readily saleable?,17,1,Single Select,,"Yes, No – Flooding concerns, No – Saleability concerns, No – Flood & Saleability concerns",,599 = Not required (>10 years),599,"606, 607",,,,,,,
+606,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,605 = Yes,"598, 605",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property comprises ID598 form of MMC.",,,,,,
+607,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"605 IN (No – Flooding concerns, No – Saleability concerns, No – Flood & Saleability concerns)","598, 605",,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = The property comprises ID598 form of MMC.
+9.1.1 = No
+9.1.2 = The property comprises ID598 form of MMC. The property is unacceptable and cannot be considered to be suitable mortgage security due to ID605 and so is unsuitable security for the Bank’s mortgage lending purposes.",,,,,,
+608,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,,514 = Local Clay Lump Materials,,3.1.1 = Yes & 3.1.2 = No,,,,,,
+609,HSBC,Details,Construction,Is the roof of traditional construction?,Roof Traditional?,17,1,Yes/No,,,,Always,,"610, 611, 612",,,,,,,
+610,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,609 = No,609,,3.1.1 = No & 3.1.2 = No,,,,,,
+611,HSBC,Details,Construction,Describe why considered to be non-traditional,Why Roof None Trad...,21,1,Text,"""Other (Describe)"" Option Available",,,609 = No,609,612,,,,,,,
+612,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,609 = No,"609, 611",,3.1.3 = ID611,,,,,,
+613,HSBC,Details,Construction,Are there solar panels at the property?,Solar Panels?,13,1,Yes/No,,,,Always,,"614, 615, 616, 620, 621",,,,,,,
+614,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,613 = Yes,613,,3.2.3 = Yes,,,,,,
+615,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,613 = No,613,,3.2.3 = No,,,,,,
+616,HSBC,Details,Construction,Are the solar panels:,,0,0,Single Select,"""Not Known"" Option Available","Owned, Leased",,613 = Yes,613,"617, 618, 619",,,,,,,
+617,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,616 = Owned,616,,3.2.4 = Yes & 3.2.5 = No & 3.2.6 = No,,,,,,
+618,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,616 = Leased,616,,3.2.4 = No & 3.2.5 = Yes & 3.2.6 = No,,,,,,
+619,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,616 = Not Known,616,,3.2.6 = Yes,,,,,,
+620,HSBC,Details,Construction,What do the solar panels provide?,Solar Panels provde?,20,1,Single Select,,"Electricity, Hot water only",,613 = Yes,613,621,,,,,,,
+621,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,613 = Yes,"613, 620",,"3.2.1 = Yes
+3.2.2 = Solar panels providing ID620",,,,,,
+622,HSBC,Details,Construction,"Has the roof covering been treated with sealant or sprayfoam, either internally or externally?",Sprayfoam in roof?,18,1,Single Select,,"No, Yes – internal, Yes – external",,Always,,"623, 624, 625, 9084, 9085",,,,,,,
+623,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,"622 IN (Yes - Internal, Yes - External) & 150 = Yes","150, 622",,"9.1.1 = No
+9.1.2 = This is a Listed building where Sealant/Sprayfoam has been applied to the (internal / external / internal and external) roof surfaces. This is outside policy.",,,,,,
+624,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,622 = Yes - External & 150 = No,"150, 622",,"9.1.1 = No
+9.1.2 = Sealant has been applied to the external roof surfaces. This is outside policy.",,,,,,
+625,HSBC,Details,Construction,Please Select Type:,,0,0,Single Select,,"Sprayfoam, Other Sealant",,622 = Yes - Internal & 150 = No,"150, 622","626, 627, 9066, 9067",,,,,,,
+626,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,625 = Other Sealant,625,,"9.1.1 = No
+9.1.2 = Sealant has been applied to the internal roof surfaces. This is outside policy.",,,,,,
+627,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,625 = Sprayfoam,625,,"8.3.1 = Yes
+8.3.1.6 = Yes
+8.3.2 = Sprayfoam has been applied to the internal roof surfaces. Obtain a specialist report conforming to the PCA inspection protocol (March 2023).",,,,,,
+628,HSBC,Details,Construction,Is there any evidence of spray foam to other parts of the property?,Sprayfoam elsewhere?,20,1,Single Select,,"No, Yes – to subfloor voids, Yes – internally to walls",,Always,,"629, 9088",,,,,,,
+629,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,628 = yes,628,,"9.1.1 = No
+9.1.2 = There is evidence of spray foam having been applied ID628. This is not considered to be acceptable for mortgage lending purposes.",,,,,,
+630,HSBC,Details,Construction,The property construction is: (described),Describe construction,21,1,,,,,If 514 = Other ,514,632,,,,,,,
+631,HSBC,Details,Construction,Is the wall construction considered to be a standard/conventional type?,Walls Standard?,15,1,Yes/No,,,,If 514 = Other ,630,632,,,,,,,
+632,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,If 631 = No ,631,633,"3.1.1 = No & 3.1.2 = Yes
+3.1.3 = As described - ID:630",,,,,,
+633,HSBC,Details,Construction,Does the lender consider this type of wall construction as restricted for lending?,Walls restricted?,17,1,Yes/No,,,,If 631 = Yes,632,633,,,,,,,
+634,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,If 633 = No ,633,634,3.1.1 = Yes & 3.1.2 = No,,,,,,
+635,HSBC,Details,Construction,Please provide a brief description as to why:,Why restricted...,17,1,,,,,If 633 = Yes,633,636,,,,,,,
+636,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,If 633 = Yes,635,,"3.1.1 = Yes & 3.1.2 = Yes  
+3.1.3 = The property construction is ID: 635",,,,,,
+637,HSBC,Details,Construction,Dropdown ,,0,0,Single Select,Other Describe Available,"Cob, wattle and daub, adobe, clay lump",,If 514 = Local Clay Lump ,514,608,,,,,,,
+638,HSBC,Details,Construction,DRAFT REPORT OUTPUT ,,0,0,,,,,If 598 = ICF or Moda,,,"3.1.1 = No & 3.1.2 = No
+3.1.3 = The property comprises (ICF/oda) form of MMC. 
+9.1.1 = No
+9.1.2 = The property comrises ICF/Moda form of MMC. This type  of construction falls outside HSBC policy and so is unsuitable for the banks mortgage lending purposes.",,,,,,
+639,HSBC,Details,,DRAFT REPORT OUTPUT ,,0,0,,,,,If 191 = Yes,,,"7.4.1 = Y
+7.4.2 = This is a case involving repairs to be undertakenunder the building safety act 2022. Legal advisor to obtain full details. Valuer to be notified if any costs are to fall on the leaseholder.",,,,,,
+640,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,Always,100,,1.2.4 = ID100,,,,,,
+641,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,Always,"103, 104, 105, 106, 107, 108",,1.2.1 = ID103 & ID104 & ID105 & ID106 & ID107& ID108,,,,,,
+642,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,Always,109,,1.2.2 = ID109,,,,,,
+643,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"117 = ""No""","117, 118",,1.2.5  = ID118,,,,,,
+644,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"120 = ""Tenanted""","120, 121",,7.2.2  = ID121,,,,,,
+645,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"143 = ""Yes""","143, 144",,8.5.1 = Y & 8.5.2 = The inspection was limited by (ID 144).,,,,,,
+646,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 = ""House""",146,, 2.1.1 = X,,,,,,
+647,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( Bungalow , Chalet Bungalow)",146,, 2.1.2 = X,,,,,,
+648,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( Flat, Studio Flat)",146,, 2.1.3 = X,,,,,,
+649,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,146 = Maisonette,146,, 2.1.4 = X,,,,,,
+650,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,146 = Tenement Flat,146,, 2.1.5 = X,,,,,,
+651,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( ""House"", ""Bungalow"", ""Chalet Bungalow"" ) & 147 IN (Detached, Linked Detached)","146, 147",,2.2.1 = X,,,,,,
+652,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"148 IN ( ""House"", ""Bungalow"", ""Chalet Bungalow"" ) & 147 = Semi-Detached","146, 147",,2.2.2 = X,,,,,,
+653,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( ""House"", ""Bungalow"", ""Chalet Bungalow"" ) & 147 IN ( Mid Terrace , End Terrace)","146, 147",,2.2.3 = X,,,,,,
+654,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"147 IN ( ""Back to Back"", ""Other (Describe)"" )) & 148 IN (Detached, Linked Detached)","147, 148",,2.2.1 = X,,,,,,
+655,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"148 IN ( ""House"", ""Bungalow"", ""Chalet Bungalow"" ) & 148 = Semi-Detached","147, 148",,2.2.2 = X,,,,,,
+656,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( ""House"", ""Bungalow"", ""Chalet Bungalow"" ) & 148 IN ( Mid Terrace , End Terrace)","147, 148",,2.2.3 = X,,,,,,
+657,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )","146,149",, 3.1.4 = ID149,,,,,,
+658,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )","146, 155",,2.3.4 = ID 155,,,,,,
+659,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )","146, 156",,2.3.2 = ID 156,,,,,,
+660,HSBC,Details,General,DRAFT REPORT OUTPUT ,,0,0,,,,,"146 IN ( ""Flat"", ""Studio Flat"", ""Maisonette"", ""Tenement Flat"" )","146, 159",,2.3.4 = ID 159,,,,,,
+3001,HSBC,Details,Lender Specfic,Is the property for sale,,0,0,Yes/No, , , ,Always, ,"3002, 3003",,,,,,,
+3002,HSBC,Details,Lender Specfic,Agents Name,,0,0,Text,Other Describe Available, , ,3001 = Yes,3001, ,,,,,,,
+3003,HSBC,Details,Lender Specfic,Asking Price,,0,0,Currency,Not Known Available, , ,3001 = Yes,3001, ,,,,,,,
+3004,HSBC,Details,Lender Specfic,Is the property To Let,,0,0,Yes/No, , , ,Always, ,"3005, 3006",,,,,,,
+3005,HSBC,Details,Lender Specfic,Agents Name,,0,0,Text,Other Describe Available, , ,3004 = Yes,3004, ,,,,,,,
+3006,HSBC,Details,Lender Specfic,Asking Rent,,0,0,Currency,Not Known Available, , ,3004 = Yes,3004, ,,,,,,,
+3007,HSBC,Details,Lender Specfic,Are there are any resale restrictions,Re sale restrictions?,21,1,Yes/No, , , ,Always, ,3008, ,,,,,,
+3008,HSBC,Details,Lender Specfic,Is the property subject to a Channel Islands first time buyer resale restriction,First Buyer restriction,23,1,Yes/No, , , ,3007 = Yes & 142 = Channel Islands,"3007, 142","3008, 3009",,,,,,,
+3009,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,3008 = Yes,3008,3009, ,,,,,,
+3010,HSBC,Details,Lender Specfic,Please provide details,,0,0,Text, , , ,3007 = Yes & 142 <> Channel Islands OR 3008 = No,"3007, 3008, 142", , ,,,,,,
+3011,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,3007 = Yes & 142 <> Channel Islands OR 3008 = No,"3007, 3008, 142", ,9.1.1 = N                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  9.1.2 = We are unable to reccomend the property as suitbale security for mortage purposes due to re sale restrictions {3010}.,,,,,,
+3012,HSBC,Details,Lender Specfic,Is the advance for improvment works ,Advance for improvments?,24,1,Yes/No, , , ,113 = Revaluation,113,3013, ,,,,,,
+3013,HSBC,Details,Lender Specfic,Have these works been completed,Works completed?,16,1,Yes/No, , , ,3012 = Y,3012,3014, ,,,,,,
+3014,HSBC,Details,Lender Specfic,"Do these works involve structural alterations, extensions or significant refurbishment",Works significant,17,1,Yes/No, , , ,3013 = Y,3013,"3015, 3016, 9053", ,,,,,,
+3015,HSBC,Details,Lender Specfic,Brief Description of the improvement works,Improvments description,23,1,Text, , , ,3014 = Y,3014, , ,,,,,,
+3016,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,3014 = Y, , ,"8.5.1 = Y                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                8.5.2 = ""{3015}. The present condition has been reported as £0 pending completion of these works",,,,,,
+3017,HSBC,Details,Lender Specfic,Is a re inspection recommended,Re inspection needed?,21,0,Yes/No, , , ,Always, , ,,,,,,,
+3018,HSBC,Details,Lender Specfic,"Is there any evidence of structural movement, landslip or heave in the immediate vicinty",Movement in the vicinity,24,1,Yes/No, , , ,377 = N,377,3019,,,,,,,
+3019,HSBC,Details,Lender Specfic,Does it appear longstanding and unlikely to be progressive,Movement longstanding?,22,1,Yes/No, , , ,3018 = Y,3018, ,,,,,,,
+3020,HSBC,Details,Lender Specfic,Please select the most appropriate statement that the property falls into,Market Conditions,17,1,Single Select, ,"The value of the this property is likley to rise and fall and fall in line with the general market conditions; The location, enviromental factors or individual features of this property may cause the value to perform better than the general market conditions; The location, enviromental factors or individual features of this property may cause the value to perform below the general market conditions", ,"If 202 <> ""Saleability affected (reflected in value)"" & 210 <>""Saleability affected (reflected in value)"" & 382 <> ""Saleability affected"" & 394<> ""Saleability affected (reflected in valuation)""","202, 210, 382, 394","3022,3023, 3024, 3026", ,,,,,,
+3021,HSBC,Details,Lender Specfic,You have previously noted that the property is subject to adverse locational/enviromental factors. Please select the most appropriate statement:,Market Conditions,17,1,Single Select, ,"The value of the this property is likley to rise and fall and fall in line with the general market conditions; The location, enviromental factors or individual features of this property may cause the value to perform better than the general market conditions; The location, enviromental factors or individual features of this property may cause the value to perform below the general market conditions", ,"If 202 = ""Saleability affected (reflected in value)"" OR  210 = ""Saleability affected (reflected in value)"" OR 382 <> ""Saleability affected"" OR 394<> ""Saleability affected (reflected in valuation)""","202, 210, 382, 394","3023, 3024, 3025", ,,,,,,
+3022,HSBC,Details,Lender Specfic,Please provide further details:,Further details,15,1,Text,ABC Option, , ,"3020 = The location, enviromental factors or individual features of this property may cause the value to perform below the general market conditions",3020, ,,,,,,,
+3023,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,3020 OR 3021 = The value of the this property is likley to rise and fall and fall in line with the general market conditions,"3020, 3021", ,10.1 = X,,,,,,
+3024,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,"3020 OR 3021 = The location, enviromental factors or individual features of this property may cause the value to perform better than the general market conditions","3020, 3021", ,10.2 = X,,,,,,
+3025,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,"3021 = The value of the this property is likley to rise and fall and fall in line with the general market conditions OR The location, enviromental factors or individual features of this property may cause the value to perform better than the general market conditions",3021, ,10.3 = Null & 10.3.1 = Null,,,,,,
+3026,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,"3020 = The location, enviromental factors or individual features of this property may cause the value to perform below the general market conditions",3020, ,10.3 = X & 10.3.1 = {3022},,,,,,
+3027,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,Always, 3001,,10.4 = ID3001,,,,,,
+3028,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,3001 = Yes,"3001, 3002",,10.6 = ID3002,,,,,,
+3029,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,3001 = Yes,"3001, 3003",,10.7 = ID3003 If ID3003 = unknown 10.7 = 0,,,,,,
+3030,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,Always, 3004,,10.5 = ID3004,,,,,,
+3031,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,3004 = Yes,"3004, 3005",,10.6 = ID3005,,,,,,
+3032,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,3004 = Yes,"3004, 3005",,10.7 =ID3006  If ID3006 = unknown 10.7 = 0,,,,,,
+3033,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,3007 = Yes & 142 = Channel Islands,"3007, 142",,7.4.1 = Y                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               7.4.2 = The property is understood to be subject to a first time buyer re sale restriction,,,,,,
+3034,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,Always, 3017,,9.2.4 = ID3017,,,,,,
+3035,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,377 = N,377,,8.2.1 =ID377,,,,,,
+3036,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,3018 = Y,3018,,8.2.2 = ID3018,,,,,,
+3037,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0,,,,,"3020 = The location, enviromental factors or individual features of this property may cause the value to perform below the general market conditions","3020, 3022",,10.3.1 = ID3022,,,,,,
+5001,HSBC,External Attributes,Chimney Stacks,Visibilty,,0,0,Single Select, ,"Full, Part, Not Visible", ,"Always - Unless ""Not Present Button"" is pressed", ,"5002, 5003, 5004", , , , , ,,
+5002,HSBC,External Attributes,Chimney Stacks,State Restriction,,0,0,Single Select inc Add Option,"Other (Describe)"" Option Available",Limited lines of sight, ,5001 = Part OR Not Visible,5001, , , , , , ,,
+5003,HSBC,External Attributes,Chimney Stacks,ACTION,,0,0, ,, , ,5001 = Not Visible,5001, , , , , ,"Set RAG rating for Chimney Stacks, Flues & Flashings to N/A",,
+5004,HSBC,External Attributes,Chimney Stacks,Chimney Stacks and Flues Construction,Chimney construction,20,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Known then no longer multi select","Not Known, Brick, Stone, Render, Reconstituted Stone, Asbestos Flue, Metal Flue, Flase Stacks", ,5001 = Full OR Part,5001, , , , , , ,,
+5005,HSBC,External Attributes,Pitched Roof,Visibilty,,0,0,Single Select, ,"Full, Part, Not Visible", ,"Always - Unless ""Not Present Button"" is pressed", ,"5006, 5007, 5008, 5009", , , , , ,,
+5006,HSBC,External Attributes,Pitched Roof,State Restriction,,0,0,Single Select inc Add Option,"Other (Describe)"" Option Available",Limited lines of sight, ,5005 = Part OR Not Visible,5005, , , , , , ,,
+5007,HSBC,External Attributes,Pitched Roof,ACTION,,0,0, ,, , ,5005 = Not Visible,5005, , , , , ,Set RAG rating for Pitched Roof to N/A,,
+5008,HSBC,External Attributes,Pitched Roof,Covering,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Known then no longer multi select","Not Known, Sheet Metal, Artifical Slate, Clay Tile, Concrete Tile, Stone Tile, Artifical Sheets, Thatch, Asbestos, Timber Shingle, Asphalt, Natural Slate", ,5005 = Full OR Part,5005, , , , , , ,,
+5009,HSBC,External Attributes,Pitched Roof,Features,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Applicable then no longer multi select","Not Applicable, Hipped Roof, Roof Valleys, Solar Panels, PV Panels, Sky Lights", ,5005 = Full OR Part,5005, , , , , , ,,
+5010,HSBC,External Attributes,Flat Roof,Visibilty,,0,0,Single Select, ,"Full, Part, Not Visible", ,"Always - Unless ""Not Present Button"" is pressed", ,"5011, 5012, 5013, 5014", , , , , ,,
+5011,HSBC,External Attributes,Flat Roof,State Restriction,,0,0,Single Select inc Add Option,"Other (Describe)"" Option Available",Limited lines of sight, ,5010 = Part OR Not Visible,5010, , , , , , ,,
+5012,HSBC,External Attributes,Flat Roof,ACTION,,0,0, ,, , ,5010 = Not Visible,5010, , , , , ,Set RAG rating for Flat Roof to N/A,,
+5013,HSBC,External Attributes,Flat Roof,Covering,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Known then no longer multi select","Not Known, Copper, Asphalt, Concrete, Zinc, Lead, Sedum, Aluminium, Asbestos, GRP, Single Membrane, Felt", ,5010 = Full OR Part,5010, , , , , , ,,
+5014,HSBC,External Attributes,Flat Roof,Features,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Applicable then no longer multi select","Not Applicable, Solar Panel, PV Panels, Sky Lights", ,5010 = Full OR Part,5010, , , , , , ,,
+5015,HSBC,External Attributes,Rainwater Goods,Visibilty,,0,0,Single Select, ,"Full, Part, Not Visible", ,"Always - Unless ""Not Present Button"" is pressed", ,"5016, 5017, 5018, 5019", , , , , ,,
+5016,HSBC,External Attributes,Rainwater Goods,State Restriction,,0,0,Single Select inc Add Option,"Other (Describe)"" Option Available",Limited lines of sight, ,5015 = Part OR Not Visible,5015, , , , , , ,,
+5017,HSBC,External Attributes,Rainwater Goods,ACTION,,0,0, ,, , ,5015 = Not Visible,5015, , , , , ,Set RAG rating for RWG to N/A,,
+5018,HSBC,External Attributes,Rainwater Goods,Type,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Known then no longer multi select","Metal, UPVc, Asbestos Cement, Concrete, Not Known", ,5015 = Full OR Part,5015, , , , , , ,,
+5019,HSBC,External Attributes,Rainwater Goods,Features,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Applicable then no longer multi select","Valley Gutters, Gulley Gutters, Parapet Gutters, Snow/Leaf Guards, Notr Applicable", ,5015 = Full OR Part,5015, , , , , , ,,
+5020,HSBC,External Attributes,External Walls,Visibilty,,0,0,Single Select, ,"Full, Patrt", ,"Always - Unless ""Not Present Button"" is pressed", ,5021, , , , , ,,
+5021,HSBC,External Attributes,External Walls,State Restriction,,0,0,Single Select inc Add Option,"Other (Describe)"" Option Available",Limited lines of sight, ,5020 = Part,5020, , , , , , ,,
+5022,HSBC,External Attributes,External Walls,Type,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Solid, Cavity, Framed", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5023,HSBC,External Attributes,External Walls,Thickness,,0,0,Number, , , ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5024,HSBC,External Attributes,External Walls,Wall Finish,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Brick, Concrete Panel, Reconstituted Stone, Rendered, Tile Hung, Cladding, Timber Panel, PVCu Panel, Cob, Asbestos Cement, Natural Stone", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5025,HSBC,External Attributes,External Walls,DPC Construction,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Applicable or Not Known then no longer multi select","Not Applicable, Not Known, Slate, Bitumen, Eng. Brick, Plastic, Injected, Osmotic, Clay Pipes", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5026,HSBC,External Attributes,External Walls,Adequacy of Sub Floor Ventilation,Sub Floor Ventilation,21,1,Single Select, ,"Adequate, Inadequate, Not Applicable", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5027,HSBC,External Attributes,Windows,Windows (Framing),,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","PVCu, Timber, Aluminium, Steel, Lead, Mixed", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5028,HSBC,External Attributes,Windows,Windows (Glazing),,0,0,Multi Select, ,"Single, Double, Triple, Secondary, Mixed", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5029,HSBC,External Attributes,Windows,External Joinery,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not Applicable or Not Known then no longer multi select","Not Applicable, Timber, Plastic, Metal, Asbestos Cement", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5030,HSBC,External Attributes,Garages,Garage Inspection,,0,0,Single Select, ,"Inspected, Not Identified, Locked", ,"Always - Unless ""Not Present Button"" is pressed", ,"5031, 5032", , , , , ,,
+5031,HSBC,External Attributes,Garages,Wall Construction,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Brick, Block, Sectional Concrete, Render, Timber, Asbestos", ,5030 = Inspected or Locked,5030, , , , , , ,,
+5032,HSBC,External Attributes,Garages,Roof Construction,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Tile, Slate, Felt, Asbestos", ,5030 = Inspected or Locked,5030, , , , , , ,,
+5033,HSBC,External Attributes,Outbuildings,Outbuildings Inspection,,0,0,Single Select, ,"Inspected, Not Identified, Locked", ,"Always - Unless ""Not Present Button"" is pressed", ,"5034, 5035", , , , , ,,
+5034,HSBC,External Attributes,Outbuildings,Wall Construction,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Brick, Block, Sectional Concrete, Render, Timber, Asbestos", ,5033 = Inspected or Locked,5033, , , , , , ,,
+5035,HSBC,External Attributes,Outbuildings,Roof Construction,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Tile, Slate, Felt, Asbestos", ,5033 = Inspected or Locked,5033, , , , , , ,,
+5036,HSBC,External Attributes,Site & Boundaries,Features,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not  Defined then no longer multi select","Not Defined, Timber Fences, Metal/Wire Fences, Hedges, Stone Walls, Brick Walls, Concrete Walls, Asbestos, Japanese Knotweed, Retaining Walls", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5251,HSBC,Internal Attributes,Roof Space,Inspection,,0,0,Single Select, ,"Head and Shoulders, No Access Available", ,"Always - Unless ""Not Present Button"" is pressed", ,"5252, 5253, 5254, 5255, 5256, 5257", , , , , ,,
+5252,HSBC,Internal Attributes,Roof Space,State Restriction,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available.","Not Required by Lender, No Visible Hatch, A Small Loft Hatch", ,6001 = No Access Available,5251, , , , , , ,,
+5253,HSBC,Internal Attributes,Roof Space,Construction,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not  Known then no longer multi select","Rafter nd Purlin, Timber Truss, Couple Roof, Close Couple, Collar Roof, Metal Truss", ,6001 = Head and Shoulders,5251, , , , , , ,,
+5254,HSBC,Internal Attributes,Roof Space,Feature,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not  Applicable then no longer multi select","Not Applicable, Cloe Boarded, Felted, Torched Lime, Insulation Between Joists, Insulation Over Timbers", ,6001 = Head and Shoulders,5251, , , , , , ,,
+5255,HSBC,Internal Attributes,Roof Space,Fire Walls,,0,0,Single Select, ,"Not Applicable, Complete, Partially Complete, None", ,6001 = Head and Shoulders,5251, , , , , , ,,
+5256,HSBC,Internal Attributes,Roof Space,Ventilation,,0,0,Single Select, ,"Not Applicable, Adequate, Inadequate", ,6001 = Head and Shoulders,5251, , , , , , ,,
+5257,HSBC,Internal Attributes,Roof Space,Bracing,,0,0,Single Select, ,"Not Applicable, Adequate, Inadequate", ,6001 = Head and Shoulders,5251, , , , , , ,,
+5258,HSBC,Internal Attributes,Ceilings ,Finish,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not  Known then no longer multi select","Not Known, Plastered, Suspected Asbestos, Textured, Polystyrene Tile, Timber Panel, Suspended", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5259,HSBC,Internal Attributes,Floors,Ground Floor Construction of Subject,Ground Floor Construction,25,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not  Applicable then no longer multi select","Not Applicable, Concrete, Timber, Mixed", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5260,HSBC,Internal Attributes,Floors,Upper Floor Construction of Subject,Upper Floor Construction,24,1,Multi Select inc Add Option,"""Other (Describe)"" Option Available. If Not  Applicable then no longer multi select","Not Applicable, Concrete, Timber, Mixed", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5261,HSBC,Internal Attributes,Internal Walls,Wall Finishes,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Plastered, Dry Lined, Exposed Masonry, Studwork, Panelled, Suspected Asbestos", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5262,HSBC,Internal Attributes,Chimney Breasts & Fireplaces,Chimney Breasts Altered or Removed,Chimney Breasts Moved,21,1,Yes/No, , , ,"Always - Unless ""Not Present Button"" is pressed",5263, , , , , , ,,
+5263,HSBC,Internal Attributes,Chimney Breasts & Fireplaces,Adequate Support,,0,0,Single Select, ,"Yes, No, Not Known", ,If 6012 = Yes, ,5262, , , , , ,,
+5264,HSBC,Internal Attributes,Fixtures & Fittings,Kitchen,,0,0,Multi Select,If None then no longer Multi Select,"Modern, Average, Dated, Replacement Required, None", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5265,HSBC,Internal Attributes,Fixtures & Fittings,Bathroom,,0,0,Multi Select,If None then no longer Multi Select,"Modern, Average, Dated, Replacement Required, None", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5266,HSBC,Internal Attributes,Fixtures & Fittings,Other Fittings and Fixtures,Fittings and Fixtures,21,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Modern, Average, Dated, Replacement Required, None", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5267,HSBC,Internal Attributes,Damp Check,Relevant Damp Checks Undertaken,Damp Checks,11,1,Single Select, ,"Yes - No Action, Yes - Action Required", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5268,HSBC,Internal Attributes,Damp Check,ALERT,,0,0, , , , ,"6017 = Yes, Action Required", , ,, , ,Ensure all damp issues and recommended action(s) are recorded within relevant section(s) , ,Pop Up,
+5501,HSBC,Utilities ,Electric,Electricty Supply,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available.","Mains, Photovoltaics Micro CHP System, Wind Turbine", ,"Always - Unless ""Not Present Button"" is pressed", ,"5511, 5512", , , , , ,,
+5502,HSBC,Utilities ,Electric,Visible System,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available.","Modern, Dated", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5503,HSBC,Utilities ,Gas,Gas Supply,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available.","Mains, Stored LPG Gas", ,"Always - Unless ""Not Present Button"" is pressed", ,"5514, 5515", , , , , ,,
+5504,HSBC,Utilities ,Water,Water,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available.","Mains, Borehole, Spring", ,"Always - Unless ""Not Present Button"" is pressed", ,"5517, 5518", , , , , ,,
+5505,HSBC,Utilities ,Drainage,Drainage,,0,0,Single Select inc Add Option,"""Other (Describe)"" Option Available.","Mains, Private Cesspit, Private Septric Tank, Shared Cesspit, Shared Septic Tank, Not Known", ,"Always - Unless ""Not Present Button"" is pressed", ,"5506, 5520, 5521", , , , , ,,
+5506,HSBC,Utilities ,Drainage,Does the drainage system have a run off or is it located on neighbouring land,Drainage on other land,22,1,Single Select, ,"Run off onto adjacent land, Drainage located on adjacent land, Neither (both contained within subject land)", ,If 5505 <> Mains OR Not Known,5505,5523, , , , , ,,
+5507,HSBC,Utilities ,Heating,Extent ,,0,0,Single Select, ,"Full, Part", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5508,HSBC,Utilities ,Heating,Type,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Gas, Electric, Solid Fuel, Oil, LPG, District Heating, Heat Pump (Ground) Heat Pump (Air) Biomass", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5509,HSBC,Utilities ,Heating,Outlet,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","Radiators, Storage, Warm Air, Underfloor", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5510,HSBC,Utilities ,Hot Water System,Hot Water Supply,,0,0,Multi Select inc Add Option,"""Other (Describe)"" Option Available.","CH Boiler, Gas, Electric, Pressurised, HWC, Immersion, Solar Panels, Heat Pump (Ground), Heat Pump, (Air), Biomass", ,"Always - Unless ""Not Present Button"" is pressed", , , , , , , ,,
+5511,HSBC,Utilities ,Electric,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5501 = Mains,5501, ,4.1.2 = X, , , , ,,
+5512,HSBC,Utilities ,Electric,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5501<> Mains,5501, ,"4.1.5 = ""Electricity is being provided by {5501}""", , , , ,,
+5513,HSBC,Utilities ,Electric,DRAFT REPORT OUTPUT ,,0,0, , , , ,If Electricty = Not Present, , ,"4.1.5 = ""There is no Electricity supply""", , , , ,,
+5514,HSBC,Utilities ,Gas,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5503 = Mains or Stored LPG Gas,5503, ,4.1.4 = X, , , , ,,
+5515,HSBC,Utilities ,Gas,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5503 = Other,5503, ,"4.1.5 = ""Gas is provided by {5503}""", , , , ,,
+5516,HSBC,Utilities ,Gas,DRAFT REPORT OUTPUT ,,0,0, , , , ,If Gas = Not Present, , ,"4.1.5 = ""There is no Gas supply""", , , , ,,
+5517,HSBC,Utilities ,Water,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5504 = Mains,5504, ,4.1.1 = X, , , , ,,
+5518,HSBC,Utilities ,Water,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5504 = <> Mains,5504, ,"4.1.5 = ""Water is provided by {5504}""                                                                                                                                                                                                                                                                                                                                                    7.4.1 = Y                                                                                                                                                                                                       7.4.2 = "" The conveyancer should
+ensure that appropriate legal rights
+exist for the use of the private water
+supply, that its constancy has been
+attested to and that the supply has
+been tested and deemed potable in
+the last five years.""", , , , ,,
+5519,HSBC,Utilities ,Water,DRAFT REPORT OUTPUT ,,0,0, , , , ,If Water = Not Present, , ,"4.1.5 = ""There is no Water supply""", , , , ,,
+5520,HSBC,Utilities ,Drainage,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5505 = Mains,5505, ,4.1.3 = X, , , , ,,
+5521,HSBC,Utilities ,Drainage,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5505 = <> Mains,5505, ,"4.1.5 = ""Drainge is provided by {5505}""                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ", , , , ,,
+5522,HSBC,Utilities ,Drainage,DRAFT REPORT OUTPUT ,,0,0, , , , ,If Drainage = Not Present, , ,"4.1.5 = ""There are no provisions for mains drainage""", , , , ,,
+5523,HSBC,Utilities ,Drainage,DRAFT REPORT OUTPUT ,,0,0, , , , ,If 5506 <> Neither (both contained within subject land),5506, ,"7.4.1 = Yes                                                                                                                                                                                                      7.4.2 = ""The conveyancer should ensure that
+appropriate legal rights exist for the use, maintenance and
+repair of (selected drainage system) (which is located on
+adjacent property/which has run off onto adjacent property).""", , , , ,,
+5751,HSBC,Add Issue,Add Issue,Site Notes,,0,0,Text,ABC Option, , ,Always - Once the add issue button is pressed, , , , , , , ,,
+5752,HSBC,Add Issue,Add Issue,Select as appropriate,,0,0,Single Select, ,"Essential Repair, Specialist Report, No Action Required for Lending", ,Always - Once the add issue button is pressed, ,"5753, 5754, 5755, 5756, 5763, 5764", , , , , ,,
+5753,HSBC,Add Issue,Add Issue,Report Text,,0,0,Text,ABC Option, , ,If 5751 <> No action Required for Lending,5752, , , , , , ,,
+5754,HSBC,Add Issue,Add Issue,Select Report,,0,0,Multi Select, ,"Mining, Timber & Damp, Wall Tie, Structural Engineers, Arboricultural, Other", ,If 5751 = Specialist Report,5752,"5757, 5758, 5759, 5760, 5761 ,5762", , , , , ,,
+5755,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5752 = Essential Repair,5752, ,8.4.1 = Y                                                                                                                                                                                                       8.4.2 = 5753, , , , ,,
+5756,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5752 = Specialist Report,5752, ,8.3.1 = Y                                                                                                                                                                                                       8.4.2 = 5753, , , , ,,
+5757,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5753 = Mining,5753, ,8.3.1.1 = X, , , , ,,
+5758,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5753 = Timber & Damp,5753, ,8.3.1.2 = X, , , , ,,
+5759,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5753  = Wall Tie,5753, ,8.3.1.3 = X, , , , ,,
+5760,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5753 = Structural Engineers,5753, ,8.3.1.4 = X, , , , ,,
+5761,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5753 = Arboricultural,5753, ,8.3.1.5 = X, , , , ,,
+5762,HSBC,Add Issue,Add Issue,DRAFT REPORT OUTPUT ,,0,0, , , , ,5753 = Other,5753, ,8.3.1.6 = X, , , , ,,
+5763,HSBC,Add Issue,Add Issue,ACTION,,0,0, ,, , ,If 5751 <> No action Required for Lending,5752, , , ,PCV, , ,,
+5764,HSBC,Add Issue,Add Issue,ALERT,,0,0, , , , ,5752 <> Null,5752, ,, , ," ""Please remember to attach a photo of the issue for site notes purposes""", ,Pop Up,
+9001,HSBC,Details,General,ALERT,,0,0, , , , ,"121 = ""Licensable HMO""",121, , ,64, ,"""Your answer to {ID 121} will trigger a hard decline for this lender. The decline reason given is {Decline code 64}""", ,Banner,Yes
+9002,HSBC,Details,General,ALERT,,0,0, , , , ,"143 = ""Yes - No access to site (new build)""",143, , , , ,"""Your answer to {ID 143} will set all internal and external elements to ""Not Present""",,Banner,Yes
+9003,HSBC,Details,General,ALERT,,0,0, , , , ,161 = No,161, , ,1, ,"""Your answer to {ID 161} will trigger a hard decline for this lender. The decline reason given is {Decline code 1}""", ,Banner,Yes
+9004,HSBC,Details,General,ALERT,,0,0, , , , ,158 > 4 & 159 = No & 153 = Yes,"158, 159, 153", , ,2, ,"""Your answer to {ID 159} will trigger a hard decline for this lender. The decline reason given is {Decline code 2}""", ,Banner,Yes
+9005,HSBC,Details,General,ALERT,,0,0, , , , ,158 > 6 & 159 = Yes & 153 = Yes,"158, 159, 153", , ,3, ,"""Your answer to {ID 158} will trigger a hard decline for this lender. The decline reason given is {Decline code 3}""", ,Banner,Yes
+9006,HSBC,Details,General,ALERT,,0,0, , , , ,179 = No,179, , , ,PCV & VAW,"""Your answer to {ID 179} will mean that neither a PCV or VAW can be be provided for this lender""", ,Banner,Yes
+9007,HSBC,Details,General,ALERT,,0,0, , , , ,179 = Yes & 182 = Unacceptable FRAEW (or EWS1 A3 or B2) & 142 = Channel Islands or Isle of Man,"179, 182, 142", , , , ,"""Your answer to {ID 182} will trigger a hard decline for this lender. The decline reason given is {Decline code 76}""", ,Banner,Yes
+9008,HSBC,Details,General,ALERT,,0,0, , , , ,179 = Yes & 182 = Unacceptable FRAEW (or EWS1 A3 or B2) & 142 = Scotland OR Wales & 185 = No OR England & 191 =  No,"179, 182, 142, 185, 191", , , ,PCV & VAW,"""Your answer to {ID 182} will mean that neither a PCV or VAW can be be provided for this lender""", ,Banner,Yes
+9009,HSBC,Details,General,ALERT,,0,0, , , , ,199 = No,199, , ,4, ,"""Your answer to {ID 199} will trigger a hard decline for this lender. The decline reason given is {Decline code 4}""", ,Banner,Yes
+9010,HSBC,Details,General,ALERT,,0,0, , , , ,202 = Unsuitable for mortgage purposes,202, , ,5, ,"""Your answer to {ID 202} will trigger a hard decline for this lender. The decline reason given is {Decline code 5}""", ,Banner,Yes
+9011,HSBC,Details,Location,ALERT,,0,0, , , , ,210 = Renders property unsuitable for mortgage purposes,210, , ,6, ,"""Your answer to {ID 210} will trigger a hard decline for this lender. The decline reason given is {Decline code 6}""", ,Banner,Yes
+9012,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,220 < 50 OR 220 < 85 & 223 = No,"218, 223", , ,48, ,"""Your answer to {ID 220} will trigger a hard decline for this lender. The decline reason given is {Decline code 48}""", ,Banner,Yes
+9013,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,220 - 226 < 51 OR 220 = Not Known & 226 < 34,"220, 226", , ,81, ,"""Your answer to {ID 220} will trigger a hard decline for this lender. The decline reason given is {Decline code 81}""", ,Banner,Yes
+9014,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,230 = None of the above,230, , ,7, ,"""Your answer to {ID 230} will trigger a hard decline for this lender. The decline reason given is {Decline code 7}""", ,Banner,Yes
+9015,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,251 = Yes,251, , ,46, ,"""Your answer to {ID 251} will trigger a hard decline for this lender. The decline reason given is {Decline code 46}""", ,Banner,Yes
+9016,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,254 = Agricutural OR Commercail,254, , ,8, ,"""Your answer to {ID 254} will trigger a hard decline for this lender. The decline reason given is {Decline code 8}""", ,Banner,Yes
+9017,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,260 = Live / Work Unit,260, , ,9, ,"""Your answer to {ID 260} will trigger a hard decline for this lender. The decline reason given is {Decline code 9}""", ,Banner,Yes
+9018,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,260 = Age Restrictions,260, , ,10, ,"""Your answer to {ID 260} will trigger a hard decline for this lender. The decline reason given is {Decline code 10}""", ,Banner,Yes
+9019,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,260 = Agricultural Restrictions,260, , ,11, ,"""Your answer to {ID 260} will trigger a hard decline for this lender. The decline reason given is {Decline code 11}""", ,Banner,Yes
+9020,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,260 = Holiday Home / Let,260, , ,12, ,"""Your answer to {ID 260} will trigger a hard decline for this lender. The decline reason given is {Decline code 12}""", ,Banner,Yes
+9021,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,260 = HMO Licensing,260, , ,13, ,"""Your answer to {ID 260} will trigger a hard decline for this lender. The decline reason given is {Decline code 13}""", ,Banner,Yes
+9022,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,267 = No,267, , ,14, ,"""Your answer to {ID 267} will trigger a hard decline for this lender. The decline reason given is {Decline code 14}""", ,Banner,Yes
+9023,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,293 = No,293, , ,69, ,"""Your answer to {ID 293} will trigger a hard decline for this lender. The decline reason given is {Decline code 69}""", ,Banner,Yes
+9024,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,295 = Yes,295, , ,70, ,"""Your answer to {ID 295} will trigger a hard decline for this lender. The decline reason given is {Decline code 70}""", ,Banner,Yes
+9025,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,297 <> No,297, , ,71, ,"""Your answer to {ID 297} will trigger a hard decline for this lender. The decline reason given is {Decline code 71}""", ,Banner,Yes
+9026,HSBC,Details,Tenure & Legal,ALERT,,0,0, , , , ,299 = Yes & 113 <> Purchase,"299, 113", , ,72, ,"""Your answer to {ID 299} will trigger a hard decline for this lender. The decline reason given is {Decline code 72}""", ,Banner,Yes
+9027,HSBC,Details,Accommodation,ALERT,,0,0, , , , ,307 = 0,307, , , , ,"""You have indicated the property has no Floors please check and ammend""", ,Pop Up,
+9028,HSBC,Details,Accommodation,ALERT,,0,0, , , , ,309 = 0,309, , , , ,"""You have indicated the property has no Kitchens please check and ammend""", ,Pop Up,
+9029,HSBC,Details,Accommodation,ALERT,,0,0, , , , ,309 > 1 ,309, , , , ,"""You have indicated the property has more than 1 Kitchen please check and ammend""", ,Pop Up,
+9030,HSBC,Details,Accommodation,ALERT,,0,0, , , , ,314 + 306 = 0,"314, 316", , , , ,"""You have indicated the property has no Bathrooms please check and ammend""", ,Pop Up,
+9031,HSBC,Details,Risks,ALERT,,0,0, , , , ,382 =  Severity renders property unsuitable for mortgage lending purposes ,382, , ,15, ,"""Your answer to {ID 382} will trigger a hard decline for this lender. The decline reason given is {Decline code 15}""", ,Banner,Yes
+9032,HSBC,Details,Risks,ALERT,,0,0, , , , ,383 = Structural report required,383, , , ,PCV,"""Your answer to {ID 383} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9033,HSBC,Details,Risks,ALERT,,0,0, , , , ,383 = Severity renders property unsuitable for mortgage lending purposes,383, , ,15, ,"""Your answer to {ID 383} will trigger a hard decline for this lender. The decline reason given is {Decline code 15}""", ,Banner,Yes
+9034,HSBC,Details,Risks,ALERT,,0,0, , , , ,394 = Renders Property Unsuirbale for Mortgage Purposes,394, , ,49, ,"""Your answer to {ID 394} will trigger a hard decline for this lender. The decline reason given is {Decline code 49}""", ,Banner,Yes
+9035,HSBC,Details,Risks,ALERT,,0,0, , , , ,"399 = On-site and causing material damage to a structure (living space, outbuilding, path, wall etc.) [Cat A], On-site and likely to prevent use of or restrict access to amenity space (refer to RICS GN Jan 2022) [Cat B],",399, , , ,PCV,"""Your answer to {ID 399} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9036,HSBC,Details,Risks,ALERT,,0,0, , , , ,403 = Defensive measures may be needed (specialist report),403, , , ,PCV,"""Your answer to {ID 403} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9037,HSBC,Details,Risks,ALERT,,0,0, , , , ,403 = Renders property unsuitable for mortgage purposes,403, , ,17, ,"""Your answer to {ID 403} will trigger a hard decline for this lender. The decline reason given is {Decline code 17}""", ,Banner,Yes
+9038,HSBC,Details,Risks,ALERT,,0,0, , , , ,406 = Contamination & 447 = No,"406, 447", , , ,PCV,"""Your answer to {ID 406} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9039,HSBC,Details,Risks,ALERT,,0,0, , , , ,406 = Landfill,406, , , ,PCV,"""Your answer to {ID 406} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9040,HSBC,Details,Risks,ALERT,,0,0, , , , ,426 = B OR C,426, , ,41, ,"""Your answer to {ID 426} will trigger a hard decline for this lender. The decline reason given is {Decline code 41}""", ,Banner,Yes
+9041,HSBC,Details,Risks,ALERT,,0,0, , , , ,426 = Not Known - Report not seen,426, , , ,PCV,"""Your answer to {ID 426} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9042,HSBC,Details,Construction ,ALERT,,0,0, , , , ,444 = No,444, , ,**, ,"""Your answer to {ID 444} will trigger a hard decline for this lender. The decline reason given is {Decline code **}""", ,Banner,Yes
+9043,HSBC,Details,Construction ,ALERT,,0,0, , , , ,460 = No & 142 <> Channel Islands,"460, 142", , ,22, ,"""Your answer to {ID 460} will trigger a hard decline for this lender. The decline reason given is {Decline code 22}""", ,Banner,Yes
+9044,HSBC,Details,Construction ,ALERT,,0,0, , , , ,"458 = ""HAPM"" OR ""CRL 10"" OR ""Capital"" OR ""Foundation 15"" OR ""Hallamark"" OR ""BuildCare"" OR Other & 142<> Channel Islands","458, 142", , ,19, ,"""Your answer to {ID 458} will trigger a hard decline for this lender. The decline reason given is {Decline code 19}""", ,Banner,Yes
+9045,HSBC,Details,Construction ,ALERT,,0,0, , , , ,458 = None & 142 <> Channel Islands,"458, 142", , ,21, ,"""Your answer to {ID 458} will trigger a hard decline for this lender. The decline reason given is {Decline code 19}""", ,Banner,Yes
+9046,HSBC,Details,Construction ,ALERT,,0,0, , , , ,"483 = ""HAPM"" OR ""CRL 10"" OR ""Capital"" OR ""Foundation 15"" OR ""Hallamark"" OR ""BuildCare"" OR Other & 142<> Channel Islands","483, 142", , ,19, ,"""Your answer to {ID 483} will trigger a hard decline for this lender. The decline reason given is {Decline code 19}""", ,Banner,Yes
+9047,HSBC,Details,Construction ,ALERT,,0,0, , , , ,504 = Yes,504, , ,63, ,"""Your answer to {ID 504} will trigger a hard decline for this lender. The decline reason given is {Decline code 63}""", ,Banner,Yes
+9048,HSBC,Details,Construction ,ALERT,,0,0, , , , ,516 > 49,516, , ,64, ,"""Your answer to {ID 516} will trigger a hard decline for this lender. The decline reason given is {Decline code 64}""", ,Banner,Yes
+9049,HSBC,Details,Construction ,ALERT,,0,0, , , , ,518 = No,518, , , ,PCV,"""Your answer to {ID 518} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9050,HSBC,Details,,ACTION,,0,0, , , , ,342 + 343 + 344 + 345 = 0,"342, 343, 344 ,345", , , , , ,"Set {Garages - External Elements} to ""Not Present""",,
+9051,HSBC,Details,,ACTION,,0,0, , , , ,353 + 354 + 355 + 356 + 357 + 358 = 0,"353, 354 ,355, 356, 357, 358", , , , , ,"Set {Outbuildings - External Elements} to ""Not Present""",,
+9052,HSBC,Details,Lender Specfic,ALERT,,0,0, , , , ,3007 = Yes & 142 <> Channel Islands OR 3008 = No,"3007, 3008, 142", , ,62, ,"""Your answer to {ID 3007} will trigger a hard decline for this lender. The decline reason given is {Decline code 62}""", ,Banner,Yes
+9053,HSBC,Details,Lender Specfic,ALERT,,0,0, , , , ,3014 = Y,3014, , , , , , ,Banner,Yes
+9054,HSBC,Details,Lender Specfic,ACTION,,0,0, , , , ,"If 142 = Channel Islands & 146 = Flat, Studio Flat, Maisonette, Tenement Flat","142, 146", , , , ,,Disable Reinstatement Section,,
+9055,HSBC,Details,Lender Specfic,DRAFT REPORT OUTPUT ,,0,0, , , , ,"If 142 = Channel Islands & 146 = Flat, Studio Flat, Maisonette, Tenement Flat","142, 146", ,7.4.1 = Yes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  7.4.2 Is it assured that the block is insured under a signle policy and a portion of the premium paid by each of the flat owners or the premium is recouped via the service charge. Legal Advisor to confirm., , , , ,,
+9056,HSBC,Details,Construction ,ALERT,,0,0, , , , ,523 = No,523, , ,**, ,"""Your answer to {ID 523} will trigger a hard decline for this lender. The decline reason given is {Decline code}""", ,Banner,Yes
+9057,HSBC,Details,Construction ,ALERT,,0,0, , , , ,532 = No,532, , ,27, ,"""Your answer to {ID 532} will trigger a hard decline for this lender. The decline reason given is {Decline code 27}""", ,Banner,Yes
+9058,HSBC,Details,Construction ,ALERT,,0,0, , , , ,586 = No,586, , ,26, ,"""Your answer to {ID 586} will trigger a hard decline for this lender. The decline reason given is {Decline code 26}""", ,Banner,Yes
+9059,HSBC,Details,Construction ,ALERT,,0,0, , , , ,"526 = ""1950-1970 timber frame"" & 460 <> Scotland OR 526 = ""1900-50 Timber Frame""","526, 460", , ,25, ,"""Your answer to {ID 526} will trigger a hard decline for this lender. The decline reason given is {Decline code 25}""", ,Banner,Yes
+9060,HSBC,Details,Construction ,ALERT,,0,0, , , , ,538 = No,538, , ,30, ,"""Your answer to {ID 538} will trigger a hard decline for this lender. The decline reason given is {Decline code 30}""", ,Banner,Yes
+9061,HSBC,Details,Construction ,ALERT,,0,0, , , , ,541 = No,541, , ,31, ,"""Your answer to {ID 541} will trigger a hard decline for this lender. The decline reason given is {Decline code 31}""", ,Banner,Yes
+9062,HSBC,Details,Construction ,ALERT,,0,0, , , , ,541 = Yes,541, , , ,PCV,"""Your answer to {ID 526} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9063,HSBC,Details,Construction ,ALERT,,0,0, , , , ,552 = No,552, , ,32, ,"""Your answer to {ID 552} will trigger a hard decline for this lender. The decline reason given is {Decline code 32}""", ,Banner,Yes
+9064,HSBC,Details,Construction ,ALERT,,0,0, , , , ,552 = Yes,552, , , ,PCV,"""Your answer to {ID 551} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9065,HSBC,Details,Construction ,ALERT,,0,0, , , , ,"551 =""Laing
+Easiform"" 440 < 1945","551, 440", , ,33, ,"""Your answer to {ID 551} will trigger a hard decline for this lender. The decline reason given is {Decline code 33}""", ,Banner,Yes
+9066,HSBC,Details,Construction ,ALERT,,0,0, , , , ,559 = Cambar,559, , ,78, ,"""Your answer to {ID 559} will trigger a hard decline for this lender. The decline reason given is {Decline code 78}""", ,Banner,Yes
+9067,HSBC,Details,Construction ,ALERT,,0,0, , , , ,562 = Yes (Subject Only),562, , ,34, ,"""Your answer to {ID 562} will trigger a hard decline for this lender. The decline reason given is {Decline code 34}""", ,Banner,Yes
+9068,HSBC,Details,Construction ,ALERT,,0,0, , , , ,562 = No,562, , ,35, ,"""Your answer to {ID 562} will trigger a hard decline for this lender. The decline reason given is {Decline code 35}""", ,Banner,Yes
+9069,HSBC,Details,Construction ,ALERT,,0,0, , , , ,562 = Yes (All in the same block) OR Unable/Other,562, , , ,PCV,"""Your answer to {ID 526} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9070,HSBC,Details,Construction ,ALERT,,0,0, , , , ,568 = No,568, , ,36, ,"""Your answer to {ID 568} will trigger a hard decline for this lender. The decline reason given is {Decline code 36}""", ,Banner,Yes
+9071,HSBC,Details,Construction ,ALERT,,0,0, , , , ,568 = Yes,568, , , ,PCV,"""Your answer to {ID 526} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9072,HSBC,Details,Construction ,ALERT,,0,0, , , , ,571 = HACC,571, , , ,PCV,"""Your answer to {ID 571} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9073,HSBC,Details,Construction ,ALERT,,0,0, , , , ,526 = Bungaroosh,526, , ,79, ,"""Your answer to {ID 526} will trigger a hard decline for this lender. The decline reason given is {Decline code 79}""", ,Banner,Yes
+9074,HSBC,Details,Construction ,ALERT,,0,0, , , , ,582 = BISF,582, , ,50, ,"""Your answer to {ID 582} will trigger a hard decline for this lender. The decline reason given is {Decline code 50}""", ,Banner,Yes
+9075,HSBC,Details,Construction ,ALERT,,0,0, , , , ,586 OR 593 = Yes,"586, 593", , ,37, ,"""Your answer to {ID 586} will trigger a hard decline for this lender. The decline reason given is {Decline code 37}""", ,Banner,Yes
+9076,HSBC,Details,Construction ,ALERT,,0,0, , , , ,593 =  No,593, , , ,PCV,"""Your answer to {ID 582} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9077,HSBC,Details,Construction ,ALERT,,0,0, , , , ,587 <> British Steel Sure Build OR Calder Steel OR Enegroup Volumetric System Steel Frame OR Hawthorn Leslie OR Metek Lihght Steel Frame OR Mestec Modern Steel Frame OR Surebuild Steel Frame OR Trusteel 3M,587, , ,83, ,"""Your answer to {ID 587} will trigger a hard decline for this lender. The decline reason given is {Decline code 83}""", ,Banner,Yes
+9078,HSBC,Details,Construction ,ALERT,,0,0, , , , ,590 = No,590, , ,84, ,"""Your answer to {ID 590} will trigger a hard decline for this lender. The decline reason given is {Decline code 84}""", ,Banner,Yes
+9079,HSBC,Details,Construction ,ALERT,,0,0, , , , ,592 = No,592, , ,85, ,"""Your answer to {ID 592} will trigger a hard decline for this lender. The decline reason given is {Decline code 85}""", ,Banner,Yes
+9080,HSBC,Details,Construction ,ALERT,,0,0, , , , ,598 = ICF OR Moda,598, , ,45, ,"""Your answer to {ID 598} will trigger a hard decline for this lender. The decline reason given is {Decline code 45}""", ,Banner,Yes
+9081,HSBC,Details,Construction ,ALERT,,0,0, , , , ,599 = No,599, , ,43, ,"""Your answer to {ID 599} will trigger a hard decline for this lender. The decline reason given is {Decline code 43}""", ,Banner,Yes
+9082,HSBC,Details,Construction ,ALERT,,0,0, , , , ,599 = N/K,599, , ,44, ,"""Your answer to {ID 599} will trigger a hard decline for this lender. The decline reason given is {Decline code 44}""", ,Banner,Yes
+9083,HSBC,Details,Construction ,ALERT,,0,0, , , , ,599 = Yes,599, , , ,PCV,"""Your answer to {ID 599} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9084,HSBC,Details,Construction ,ALERT,,0,0, , , , ,622 <> No & 150 = Yes,"622, 150", , ,54, ,"""Your answer to {ID 622} will trigger a hard decline for this lender. The decline reason given is {Decline code 54}""", ,Banner,Yes
+9085,HSBC,Details,Construction ,ALERT,,0,0, , , , ,622 = Yes - External & 150 = No,"622, 150", , ,73, ,"""Your answer to {ID 622} will trigger a hard decline for this lender. The decline reason given is {Decline code 73}""", ,Banner,Yes
+9086,HSBC,Details,Construction ,ALERT,,0,0, , , , ,625 = Other,625, , ,**, ,"""Your answer to {ID 625} will trigger a hard decline for this lender. The decline reason given is {Decline code }""", ,Banner,Yes
+9087,HSBC,Details,Construction ,ALERT,,0,0, , , , ,625 = Sprayfoam,625, , , ,PCV,"""Your answer to {ID 625} will mean that a PCV cannot be be provided for this lender""", ,Banner,Yes
+9088,HSBC,Details,Construction ,ALERT,,0,0, , , , ,628 = Yes,628, , ,75, ,"""Your answer to {ID 628} will trigger a hard decline for this lender. The decline reason given is {Decline code 75 }""", ,Banner,Yes
+9089,HSBC,Details,Details,ACTION,,0,0, , , , ,"121 = ""Licensable HMO""",121, , ,64, ,,Hard Decline ,,Yes
+9090,HSBC,Details,Details,ACTION,,0,0, , , , ,"143 = ""Yes - No access to site (new build)""",143, , , , ,,"Set all Internal and External Elements to ""Not Present"" ",,Yes
+9091,HSBC,Details,Details,ACTION,,0,0, , , , ,161 = No,161, , ,1, ,,Hard Decline ,,Yes
+9092,HSBC,Details,Details,ACTION,,0,0, , , , ,158 > 4 & 159 = No & 153 = Yes,"158, 159, 153", , ,2, ,,Hard Decline ,,Yes
+9093,HSBC,Details,Details,ACTION,,0,0, , , , ,158 > 6 & 159 = Yes & 153 = Yes,"158, 159, 153", , ,3, ,,Hard Decline ,,Yes
+9094,HSBC,Details,Details,ACTION,,0,0, , , , ,179 = No,179, , , ,PCV & VAW,,PCV & VAW,,Yes
+9095,HSBC,Details,Details,ACTION,,0,0, , , , ,179 = Yes & 182 = Unacceptable FRAEW (or EWS1 A3 or B2) & 142 = Channel Islands or Isle of Man,"179, 182, 142", , ,76, ,,Hard Decline ,,Yes
+9096,HSBC,Details,Details,ACTION,,0,0, , , , ,179 = Yes & 182 = Unacceptable FRAEW (or EWS1 A3 or B2) & 142 = Scotland OR Wales & 185 = No OR England & 191 =  No,"179, 182, 142, 185, 191", , , ,PCV & VAW,,PCV & VAW,,Yes
+9097,HSBC,Details,Details,ACTION,,0,0, , , , ,199 = No,199, , ,4, ,,Hard Decline ,,Yes
+9098,HSBC,Details,Details,ACTION,,0,0, , , , ,202 = Unsuitable for mortgage purposes,202, , ,5, ,,Hard Decline ,,Yes
+9099,HSBC,Details,Location,ACTION,,0,0, , , , ,210 = Renders property unsuitable for mortgage purposes,210, , ,6, ,,Hard Decline ,,Yes
+9100,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,220 < 50 OR 220 < 85 & 223 = No,"218, 223", , ,48, ,,Hard Decline ,,Yes
+9101,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,220 - 226 < 51 OR 220 = Not Known & 226 < 34,"220, 226", , ,81, ,,Hard Decline ,,Yes
+9102,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,230 = None of the above,230, , ,7, ,,Hard Decline ,,Yes
+9103,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,251 = Yes,251, , ,46, ,,Hard Decline ,,Yes
+9104,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,254 = Agricutural OR Commercail,254, , ,8, ,,Hard Decline ,,Yes
+9105,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,260 = Live / Work Unit,260, , ,9, ,,Hard Decline ,,Yes
+9106,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,260 = Age Restrictions,260, , ,10, ,,Hard Decline ,,Yes
+9107,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,260 = Agricultural Restrictions,260, , ,11, ,,Hard Decline ,,Yes
+9108,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,260 = Holiday Home / Let,260, , ,12, ,,Hard Decline ,,Yes
+9109,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,260 = HMO Licensing,260, , ,13, ,,Hard Decline ,,Yes
+9110,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,267 = No,267, , ,14, ,,Hard Decline ,,Yes
+9111,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,293 = No,293, , ,69, ,,Hard Decline ,,Yes
+9112,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,295 = Yes,295, , ,70, ,,Hard Decline ,,Yes
+9113,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,297 <> No,297, , ,71, ,,Hard Decline ,,Yes
+9114,HSBC,Details,Tenure & Legal,ACTION,,0,0, , , , ,299 = Yes & 113 <> Purchase,"299, 113", , ,72, ,,Hard Decline ,,Yes
+9115,HSBC,Details,Risks,ACTION,,0,0, , , , ,382 =  Severity renders property unsuitable for mortgage lending purposes ,382, , ,15, ,,Hard Decline ,,Yes
+9116,HSBC,Details,Risks,ACTION,,0,0, , , , ,383 = Structural report required,383, , , ,PCV,,PCV,,Yes
+9117,HSBC,Details,Risks,ACTION,,0,0, , , , ,383 = Severity renders property unsuitable for mortgage lending purposes,383, , ,15, ,,Hard Decline ,,Yes
+9118,HSBC,Details,Risks,ACTION,,0,0, , , , ,394 = Renders Property Unsuirbale for Mortgage Purposes,394, , ,49, ,,Hard Decline ,,Yes
+9119,HSBC,Details,Risks,ACTION,,0,0, , , , ,"399 = On-site and causing material damage to a structure (living space, outbuilding, path, wall etc.) [Cat A], On-site and likely to prevent use of or restrict access to amenity space (refer to RICS GN Jan 2022) [Cat B],",399, , , ,PCV,,PCV,,Yes
+9120,HSBC,Details,Risks,ACTION,,0,0, , , , ,403 = Defensive measures may be needed (specialist report),403, , , ,PCV,,PCV,,Yes
+9121,HSBC,Details,Risks,ACTION,,0,0, , , , ,403 = Renders property unsuitable for mortgage purposes,403, , ,17, ,,Hard Decline ,,Yes
+9122,HSBC,Details,Risks,ACTION,,0,0, , , , ,406 = Contamination & 447 = No,"406, 447", , , ,PCV,,PCV,,Yes
+9123,HSBC,Details,Risks,ACTION,,0,0, , , , ,406 = Landfill,406, , , ,PCV,,PCV,,Yes
+9124,HSBC,Details,Risks,ACTION,,0,0, , , , ,426 = B OR C,426, , ,41, ,,Hard Decline ,,Yes
+9125,HSBC,Details,Risks,ACTION,,0,0, , , , ,426 = Not Known - Report not seen,426, , , ,PCV,,PCV,,Yes
+9126,HSBC,Details,Construction ,ACTION,,0,0, , , , ,444 = No,444, , ,**, ,,Hard Decline ,,Yes
+9127,HSBC,Details,Construction ,ACTION,,0,0, , , , ,460 = No & 142 <> Channel Islands,"460, 142", , ,22, ,,Hard Decline ,,Yes
+9128,HSBC,Details,Construction ,ACTION,,0,0, , , , ,"458 = ""HAPM"" OR ""CRL 10"" OR ""Capital"" OR ""Foundation 15"" OR ""Hallamark"" OR ""BuildCare"" OR Other & 142<> Channel Islands","458, 142", , ,19, ,,Hard Decline ,,Yes
+9129,HSBC,Details,Construction ,ACTION,,0,0, , , , ,458 = None & 142 <> Channel Islands,"458, 142", , ,21, ,,Hard Decline ,,Yes
+9130,HSBC,Details,Construction ,ACTION,,0,0, , , , ,"483 = ""HAPM"" OR ""CRL 10"" OR ""Capital"" OR ""Foundation 15"" OR ""Hallamark"" OR ""BuildCare"" OR Other & 142<> Channel Islands","483, 142", , ,19, ,,Hard Decline ,,Yes
+9131,HSBC,Details,Construction ,ACTION,,0,0, , , , ,504 = Yes,504, , ,63, ,,Hard Decline ,,Yes
+9132,HSBC,Details,Construction ,ACTION,,0,0, , , , ,516 > 49,516, , ,64, ,,Hard Decline ,,Yes
+9133,HSBC,Details,Construction ,ACTION,,0,0, , , , ,518 = No,518, , , ,PCV,,PCV,,Yes
+9134,HSBC,Details,Lender Specfic,ACTION,,0,0, , , , ,3007 = Yes & 142 <> Channel Islands OR 3008 = No,"3007, 3008, 142", , ,62, ,,Hard Decline ,,Yes
+9135,HSBC,Details,Lender Specfic,ACTION,,0,0, , , , ,3014 = Y,3014, , , , ,, ,,Yes
+9136,HSBC,Details,Construction ,ACTION,,0,0, , , , ,523 = No,523, , ,**, ,,Hard Decline ,,Yes
+9137,HSBC,Details,Construction ,ACTION,,0,0, , , , ,532 = No,532, , ,27, ,,Hard Decline ,,Yes
+9138,HSBC,Details,Construction ,ACTION,,0,0, , , , ,586 = No,586, , ,26, ,,Hard Decline ,,Yes
+9139,HSBC,Details,Construction ,ACTION,,0,0, , , , ,"526 = ""1950-1970 timber frame"" & 460 <> Scotland OR 526 = ""1900-50 Timber Frame""","526, 460", , ,25, ,,Hard Decline ,,Yes
+9140,HSBC,Details,Construction ,ACTION,,0,0, , , , ,538 = No,538, , ,30, ,,Hard Decline ,,Yes
+9141,HSBC,Details,Construction ,ACTION,,0,0, , , , ,541 = No,541, , ,31, ,,Hard Decline ,,Yes
+9142,HSBC,Details,Construction ,ACTION,,0,0, , , , ,541 = Yes,541, , , ,PCV,,PCV,,Yes
+9143,HSBC,Details,Construction ,ACTION,,0,0, , , , ,552 = No,552, , ,32, ,,Hard Decline ,,Yes
+9144,HSBC,Details,Construction ,ACTION,,0,0, , , , ,552 = Yes,552, , , ,PCV,,PCV,,Yes
+9145,HSBC,Details,Construction ,ACTION,,0,0, , , , ,"551 =""Laing
+Easiform"" 440 < 1945","551, 440", , ,33, ,,Hard Decline ,,Yes
+9146,HSBC,Details,Construction ,ACTION,,0,0, , , , ,559 = Cambar,559, , ,78, ,,Hard Decline ,,Yes
+9147,HSBC,Details,Construction ,ACTION,,0,0, , , , ,562 = Yes (Subject Only),562, , ,34, ,,Hard Decline ,,Yes
+9148,HSBC,Details,Construction ,ACTION,,0,0, , , , ,562 = No,562, , ,35, ,,Hard Decline ,,Yes
+9149,HSBC,Details,Construction ,ACTION,,0,0, , , , ,562 = Yes (All in the same block) OR Unable/Other,562, , , ,PCV,,PCV,,Yes
+9150,HSBC,Details,Construction ,ACTION,,0,0, , , , ,568 = No,568, , ,36, ,,Hard Decline ,,Yes
+9151,HSBC,Details,Construction ,ACTION,,0,0, , , , ,568 = Yes,568, , , ,PCV,,PCV,,Yes
+9152,HSBC,Details,Construction ,ACTION,,0,0, , , , ,571 = HACC,571, , , ,PCV,,PCV,,Yes
+9153,HSBC,Details,Construction ,ACTION,,0,0, , , , ,526 = Bungaroosh,526, , ,79, ,,Hard Decline ,,Yes
+9154,HSBC,Details,Construction ,ACTION,,0,0, , , , ,582 = BISF,582, , ,50, ,,Hard Decline ,,Yes
+9155,HSBC,Details,Construction ,ACTION,,0,0, , , , ,586 OR 593 = Yes,"586, 593", , ,37, ,,Hard Decline ,,Yes
+9156,HSBC,Details,Construction ,ACTION,,0,0, , , , ,593 =  No,593, , , ,PCV,,PCV,,Yes
+9157,HSBC,Details,Construction ,ACTION,,0,0, , , , ,587 <> British Steel Sure Build OR Calder Steel OR Enegroup Volumetric System Steel Frame OR Hawthorn Leslie OR Metek Lihght Steel Frame OR Mestec Modern Steel Frame OR Surebuild Steel Frame OR Trusteel 3M,587, , ,83, ,,Hard Decline ,,Yes
+9158,HSBC,Details,Construction ,ACTION,,0,0, , , , ,590 = No,590, , ,84, ,,Hard Decline ,,Yes
+9159,HSBC,Details,Construction ,ACTION,,0,0, , , , ,592 = No,592, , ,85, ,,Hard Decline ,,Yes
+9160,HSBC,Details,Construction ,ACTION,,0,0, , , , ,598 = ICF OR Moda,598, , ,45, ,,Hard Decline ,,Yes
+9161,HSBC,Details,Construction ,ACTION,,0,0, , , , ,599 = No,599, , ,43, ,,Hard Decline ,,Yes
+9162,HSBC,Details,Construction ,ACTION,,0,0, , , , ,599 = N/K,599, , ,44, ,,Hard Decline ,,Yes
+9163,HSBC,Details,Construction ,ACTION,,0,0, , , , ,599 = Yes,599, , , ,PCV,,PCV,,Yes
+9164,HSBC,Details,Construction ,ACTION,,0,0, , , , ,622 <> No & 150 = Yes,"622, 150", , ,54, ,,Hard Decline ,,Yes
+9165,HSBC,Details,Construction ,ACTION,,0,0, , , , ,622 = Yes - External & 150 = No,"622, 150", , ,73, ,,Hard Decline ,,Yes
+9166,HSBC,Details,Construction ,ACTION,,0,0, , , , ,625 = Other,625, , ,**, ,,Hard Decline ,,Yes
+9167,HSBC,Details,Construction ,ACTION,,0,0, , , , ,625 = Sprayfoam,625, , , ,PCV,,PCV,,Yes
+9168,HSBC,Details,Construction ,ACTION,,0,0, , , , ,628 = Yes,628, , ,75, ,,Hard Decline ,,Yes
+9169,HSBC,Details,General,ACTION,,,,,,,,143 = Yes - No access to site (new build),143,,,,,,"Mark Back Photo as not taken - Not Taken Phrase - ""Photo not required as New Build""",,No
+9170,HSBC,Details,General,ACTION,,,,,,,,143 = Yes - No access to site (new build),143,,,,,,"Mark Kitchen Photo as not taken - Not Taken Phrase - ""Photo not required as New Build""",,No
+9171,HSBC,Details,General,ACTION,,,,,,,,143 = Yes - No access to site (new build),143,,,,,,"Mark Bathroom Photo as not taken - Not Taken Phrase - ""Photo not required as New Build""",,No
+9172,HSBC,Details,General,ACTION,,,,,,,,143 = Yes - No access to site (new build),143,,,,,,"Mark Loft Space Photo as not taken - Not Taken Phrase - ""Photo not required as New Build""",,No
+9173,HSBC,Details,General,ACTION,,,,,,,,143 = Yes - No access to site (new build),143,,,,,,"Mark Garden Photo as not taken - Not Taken Phrase - ""Photo not required as New Build""",,No
+9174,HSBC,Details,General,ACTION,,,,,,,,146 = Flat OR Studio Flat OR Tenement Flat,146,,,,,,"Mark Loft Space Photo as not taken - Not Taken Phrase - ""Photo not required as Flat""",,No
+9175,HSBC,Details,Accommodation,ACTION,,,,,,,,329 = None,329,,,,,,"Mark Garden Photo as not taken - Not Taken Phrase - ""Photo not required as No Garden""",,No

@@ -1,0 +1,192 @@
+{
+  "survey_master_config_id": "12345",
+  "client": "ABC Bank",
+  "survey_number": "SVY-2024-001",
+  "client_logo_url": "https://example.com/logo.png",
+  "status": "active",
+  "assigned_at": "2024-06-15T10:00:00Z",
+  "created_at": "2024-07-15T10:00:00Z",
+  "address": {
+    "street": "123 Main St",
+    "city": "Metropolis",
+    "state": "NY",
+    "zip_code": "10001",
+    "country": "USA"
+  },
+  "survey_case_tabs": [
+    {
+      "title": "Property Details",
+      "type": "data_display",
+      "sections": [
+        {
+          "label": "Property Type",
+          "type": "data_display_section",
+          "icon_url": "https://example.com/property_type_logo.png",
+          "fields": [
+            {
+              "label": "Property Type",
+              "type": "text",
+              "value": "Residential"
+            }
+          ]
+        },
+        {
+          "label": "Booking Notes",
+          "type": "text_area_display_section",
+          "icon_url": "https://example.com/notes.png",
+          "fields": [
+            {
+              "label": "Notes",
+              "type": "text_area",
+              "value": "Residential"
+            }
+          ]
+        },
+        {
+          "label": "Previous Cases",
+          "icon_url": "https://example.com/previous_cases_logo.png",
+          "type": "table",
+          "values": {
+            "headers": ["Internal Reference", "Surveyor", "Lender", "Valuation", "Appointment Date", "External Reference", ""],
+            "rows": [
+              [
+                {
+                  "label": "SB-123",
+                  "type": "text"
+                },
+                {
+                  "label": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "label": "HSBC",
+                  "type": "text"
+                },
+                {
+                  "label": "$1,234",
+                  "type": "text"
+                },
+                {
+                  "label": "12/01/2024",
+                  "type": "text"
+                },
+                {
+                  "label": "EXT-456",
+                  "type": "text"
+                },
+                {
+                  "label": "View Site Notes",
+                  "type": "Todo How to link"
+                }
+              ],
+              [
+                {
+                  "label": "SB-1234",
+                  "type": "text"
+                },
+                {
+                  "label": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "label": "HSBC",
+                  "type": "text"
+                },
+                {
+                  "label": "$1,234",
+                  "type": "text"
+                },
+                {
+                  "label": "30/01/2024",
+                  "type": "text"
+                },
+                {
+                  "label": "EXT-456",
+                  "type": "text"
+                },
+                {
+                  "label": "View Site Notes",
+                  "type": "Todo How to link"
+                }
+              ],
+              [
+                {
+                  "label": "SB-12345",
+                  "type": "text"
+                },
+                {
+                  "label": "Jane Doe",
+                  "type": "text"
+                },
+                {
+                  "label": "HSBC",
+                  "type": "text"
+                },
+                {
+                  "label": "$1,234",
+                  "type": "text"
+                },
+                {
+                  "label": "12/02/2024",
+                  "type": "text"
+                },
+                {
+                  "label": "EXT-456",
+                  "type": "text"
+                },
+                {
+                  "label": "View Site Notes",
+                  "type": "Todo How to link"
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Property Data",
+      "type": "data_display",
+      "sections": [
+        {
+          "label": "Property Type",
+          "fields": [
+            {
+              "label": "Property Type",
+              "value": "Residential",
+              "type": "text"
+            },
+            {
+              "label": "Number of Units",
+              "value": "4",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "label": "Number of Units",
+          "fields": [
+            {
+              "label": "Property Type",
+              "value": "Residential",
+              "type": "text"
+            },
+            {
+              "label": "Number of Units",
+              "value": "4",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Valuation Details",
+      "type": "survey_section_chooser"
+    },
+    {
+      "title": "Summary & Submission",
+      "type": "summary_submission"
+    }
+  ]
+}

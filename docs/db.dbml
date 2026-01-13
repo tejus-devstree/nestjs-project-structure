@@ -1,0 +1,496 @@
+Table "dbo"."typeorm_migrations" {
+  "id" int(10) [pk, not null, increment]
+  "timestamp" bigint(19) [not null]
+  "name" varchar(255) [not null]
+}
+
+Table "dbo"."survey_sessions" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "client_id" uniqueidentifier(16)
+  "user_id" uniqueidentifier(16)
+  "status" nvarchar(50) [not null, check: `[status]='abandoned' OR [status]='completed' OR [status]='in_progress' OR [status]='archived' OR [status]='published' OR [status]='draft'`, default: 'in_progress']
+  "current_section_id" nvarchar(100)
+  "completed_sections" nvarchar(MAX)
+  "progress_percentage" decimal(5,2) [not null, default: 0]
+  "device_id" nvarchar(255)
+  "started_at" datetime2 [not null, default: `getdate()`]
+  "completed_at" datetime2
+  "submitted_at" datetime2
+  "synced_at" datetime2
+
+  Indexes {
+    device_id [type: nonclustered, name: "IDX_survey_sessions_device_id"]
+    started_at [type: nonclustered, name: "IDX_survey_sessions_started_at"]
+    status [type: nonclustered, name: "IDX_survey_sessions_status"]
+  }
+}
+
+Table "dbo"."clients" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "name" nvarchar(255) [not null]
+  "code" nvarchar(50) [unique, not null]
+  "type" nvarchar(100)
+  "contact_person" nvarchar(255)
+  "email" nvarchar(255)
+  "phone" nvarchar(20)
+  "address" nvarchar(MAX)
+  "logo_url" nvarchar(500)
+  "is_active" bit [not null, default: 1]
+
+  Indexes {
+    code [type: nonclustered, name: "IDX_clients_code"]
+    is_active [type: nonclustered, name: "IDX_clients_is_active"]
+  }
+}
+
+Table "dbo"."devices" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "device_id" nvarchar(255) [unique, not null]
+  "user_id" uniqueidentifier(16) [not null]
+  "platform" nvarchar(50) [not null, check: `[platform]='android' OR [platform]='ios'`]
+  "os_version" nvarchar(50)
+  "app_version" nvarchar(50)
+  "device_model" nvarchar(255)
+  "device_name" nvarchar(255)
+  "push_token" nvarchar(500)
+  "is_active" bit [not null, default: 1]
+  "last_sync_at" datetime2
+  "registered_at" datetime2 [not null, default: `getdate()`]
+
+  Indexes {
+    device_id [type: nonclustered, name: "IDX_devices_device_id"]
+    is_active [type: nonclustered, name: "IDX_devices_is_active"]
+    last_sync_at [type: nonclustered, name: "IDX_devices_last_sync_at"]
+    platform [type: nonclustered, name: "IDX_devices_platform"]
+    user_id [type: nonclustered, name: "IDX_devices_user_id"]
+  }
+}
+
+Table "dbo"."survey_configs" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "client_id" uniqueidentifier(16) [unique, not null]
+  "name" nvarchar(255) [unique, not null]
+  "version" nvarchar(20) [unique, not null]
+  "description" nvarchar(MAX)
+  "estimated_time" nvarchar(50)
+  "status" nvarchar(50) [not null, check: `[status]='abandoned' OR [status]='completed' OR [status]='in_progress' OR [status]='archived' OR [status]='published' OR [status]='draft'`, default: 'draft']
+  "config_json" nvarchar(MAX) [not null]
+  "is_latest" bit [not null, default: 1]
+  "published_at" datetime2
+  "published_by" uniqueidentifier(16)
+
+  Indexes {
+    client_id [type: nonclustered, name: "IDX_survey_configs_client_id"]
+    is_latest [type: nonclustered, name: "IDX_survey_configs_is_latest"]
+    status [type: nonclustered, name: "IDX_survey_configs_status"]
+  }
+}
+
+Table "dbo"."notifications" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "user_id" uniqueidentifier(16) [not null]
+  "title" nvarchar(255) [not null]
+  "message" nvarchar(MAX) [not null]
+  "type" nvarchar(100) [not null]
+  "reference_id" uniqueidentifier(16)
+  "reference_type" nvarchar(100)
+  "is_read" bit [not null, default: 0]
+  "read_at" datetime2
+
+  Indexes {
+    created_at [type: nonclustered, name: "IDX_notifications_created_at"]
+    is_read [type: nonclustered, name: "IDX_notifications_is_read"]
+    type [type: nonclustered, name: "IDX_notifications_type"]
+    user_id [type: nonclustered, name: "IDX_notifications_user_id"]
+  }
+}
+
+Table "dbo"."user_sessions" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "user_id" uniqueidentifier(16) [not null]
+  "device_id" nvarchar(255)
+  "device_info" nvarchar(MAX)
+  "access_token_hash" nvarchar(500)
+  "refresh_token_hash" nvarchar(500)
+  "ip_address" nvarchar(45)
+  "user_agent" nvarchar(MAX)
+  "access_token_expires_at" datetime2
+  "refresh_token_expires_at" datetime2
+  "is_revoked" bit [not null, default: 0]
+  "last_used_at" datetime2
+
+  Indexes {
+    access_token_expires_at [type: nonclustered, name: "IDX_user_sessions_access_token_expires_at"]
+    access_token_hash [type: nonclustered, name: "IDX_user_sessions_access_token_hash"]
+    is_revoked [type: nonclustered, name: "IDX_user_sessions_is_revoked"]
+    refresh_token_expires_at [type: nonclustered, name: "IDX_user_sessions_refresh_token_expires_at"]
+    refresh_token_hash [type: nonclustered, name: "IDX_user_sessions_refresh_token_hash"]
+    user_id [type: nonclustered, name: "IDX_user_sessions_user_id"]
+  }
+}
+
+Table "dbo"."users" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "email" nvarchar(255) [unique, not null]
+  "password_hash" nvarchar(255) [not null]
+  "full_name" nvarchar(255) [not null]
+  "phone" nvarchar(20)
+  "role" nvarchar(50) [not null, check: `[role]='surveyor' OR [role]='manager' OR [role]='admin' OR [role]='super_admin'`, default: 'surveyor']
+  "is_active" bit [not null, default: 1]
+  "last_login_at" datetime2
+
+  Indexes {
+    email [type: nonclustered, name: "IDX_users_email"]
+    is_active [type: nonclustered, name: "IDX_users_is_active"]
+    role [type: nonclustered, name: "IDX_users_role"]
+  }
+}
+
+Table "dbo"."audit_logs" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "user_id" uniqueidentifier(16)
+  "entity_type" nvarchar(100) [not null]
+  "entity_id" uniqueidentifier(16) [not null]
+  "action" nvarchar(100) [not null]
+  "session_id" uniqueidentifier(16)
+
+  Indexes {
+    action [type: nonclustered, name: "IDX_audit_logs_action"]
+    created_at [type: nonclustered, name: "IDX_audit_logs_created_at"]
+    entity_id [type: nonclustered, name: "IDX_audit_logs_entity_id"]
+    entity_type [type: nonclustered, name: "IDX_audit_logs_entity_type"]
+    session_id [type: nonclustered, name: "IDX_audit_logs_session_id"]
+  }
+}
+
+Table "dbo"."system_settings" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "key" nvarchar(255) [unique, not null]
+  "value" nvarchar(MAX) [not null]
+  "description" nvarchar(MAX)
+  "is_public" bit [not null, default: 0]
+  "updated_by" uniqueidentifier(16)
+
+  Indexes {
+    is_public [type: nonclustered, name: "IDX_system_settings_is_public"]
+    key [type: nonclustered, name: "IDX_system_settings_key"]
+  }
+}
+
+Table "dbo"."survey_master_answers" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "session_id" uniqueidentifier(16) [unique, not null]
+  "question_id" nvarchar(100) [unique, not null]
+  "sub_section_id" nvarchar(100) [not null]
+  "question_type" nvarchar(50) [not null, check: `[question_type]='number' OR [question_type]='date' OR [question_type]='rating' OR [question_type]='single_choice' OR [question_type]='multiple_choice' OR [question_type]='text'`]
+  "answerId" nvarchar(255) [not null]
+  "answerText" nvarchar(MAX)
+  "answered_at" datetime2 [not null, default: `getdate()`]
+  "device_timestamp" datetime2
+  "answered_by" uniqueidentifier(16)
+
+  Indexes {
+    answered_at [type: nonclustered, name: "IDX_survey_master_answers_answered_at"]
+    question_id [type: nonclustered, name: "IDX_survey_master_answers_question_id"]
+    session_id [type: nonclustered, name: "IDX_survey_master_answers_session_id"]
+  }
+}
+
+Table "dbo"."survey_master_code_definitions" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "survey_master_config_id" uniqueidentifier(16) [unique, not null]
+  "code" nvarchar(100) [unique, not null]
+  "description" nvarchar(MAX)
+  "default" nvarchar(MAX)
+
+  Indexes {
+    code [type: nonclustered, name: "IDX_survey_master_code_definitions_code"]
+    survey_master_config_id [type: nonclustered, name: "IDX_survey_master_code_definitions_survey_master_config_id"]
+  }
+}
+
+Table "dbo"."survey_master_config_change_history" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "survey_master_config_id" uniqueidentifier(16) [not null]
+  "version" nvarchar(20) [not null]
+  "changed_by" uniqueidentifier(16) [not null]
+  "change_summary" nvarchar(MAX)
+
+  Indexes {
+    created_at [type: nonclustered, name: "IDX_survey_master_config_change_history_created_at"]
+    survey_master_config_id [type: nonclustered, name: "IDX_survey_master_config_change_history_survey_master_config_id"]
+    version [type: nonclustered, name: "IDX_survey_master_config_change_history_version"]
+  }
+}
+
+Table "dbo"."survey_master_sub_sections" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "sub_section_id" nvarchar(100) [unique, not null]
+  "survey_master_config_id" uniqueidentifier(16) [unique, not null]
+  "name" nvarchar(255) [not null]
+  "description" nvarchar(MAX)
+  "order_index" int(10) [not null]
+  "is_required" bit [not null, default: 1]
+
+  Indexes {
+    order_index [type: nonclustered, name: "IDX_survey_master_sub_sections_order_index"]
+    survey_master_config_id [type: nonclustered, name: "IDX_survey_master_sub_sections_survey_config_id"]
+  }
+}
+
+Table "dbo"."survey_master_questions" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "sub_section_id" uniqueidentifier(16) [not null]
+  "text" nvarchar(MAX) [not null]
+  "type" nvarchar(50) [not null, check: `[type]='location' OR [type]='signature' OR [type]='file_upload' OR [type]='photo' OR [type]='boolean' OR [type]='date' OR [type]='multi_choice' OR [type]='single_choice' OR [type]='number' OR [type]='text'`]
+  "order_index" int(10) [not null]
+  "is_required" bit [not null, default: 1]
+  "validation_rules" nvarchar(MAX)
+  "conditional_display" nvarchar(MAX)
+  "help_text" nvarchar(MAX)
+  "placeholder" nvarchar(MAX)
+
+  Indexes {
+    order_index [type: nonclustered, name: "IDX_survey_master_questions_order_index"]
+    sub_section_id [type: nonclustered, name: "IDX_survey_master_questions_section_id"]
+  }
+}
+
+Table "dbo"."survey_master_sections" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "survey_master_config_id" uniqueidentifier(16) [not null]
+  "name" nvarchar(255) [not null]
+  "description" nvarchar(MAX)
+  "order_index" int(10) [not null]
+
+  Indexes {
+    order_index [type: nonclustered, name: "IDX_survey_master_sections_order_index"]
+    survey_master_config_id [type: nonclustered, name: "IDX_survey_master_sections_survey_master_config_id"]
+  }
+}
+
+Table "dbo"."survey_case_answers" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "session_id" uniqueidentifier(16) [unique, not null]
+  "question_id" uniqueidentifier(16) [unique, not null]
+  "answerType" nvarchar(20)
+  "answerId" nvarchar(255)
+  "answerText" nvarchar(MAX)
+  "answered_at" datetime2 [not null, default: `getdate()`]
+  "answered_by" uniqueidentifier(16)
+
+  Indexes {
+    answered_at [type: nonclustered, name: "IDX_survey_case_answers_answered_at"]
+    question_id [type: nonclustered, name: "IDX_survey_case_answers_question_id"]
+    session_id [type: nonclustered, name: "IDX_survey_case_answers_session_id"]
+  }
+}
+
+Table "dbo"."survey_case_attachments" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "session_id" uniqueidentifier(16) [not null]
+  "question_id" nvarchar(100)
+  "attachment_name" nvarchar(100) [not null]
+  "file_type" nvarchar(100) [not null]
+  "file_size" bigint(19) [not null]
+  "storage_path" nvarchar(1000) [not null]
+  "thumbnail_path" nvarchar(1000)
+  "uploaded_by" uniqueidentifier(16) [not null]
+
+  Indexes {
+    question_id [type: nonclustered, name: "IDX_survey_case_attachments_question_id"]
+    session_id [type: nonclustered, name: "IDX_survey_case_attachments_session_id"]
+  }
+}
+
+Table "dbo"."survey_case_codes" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "session_id" uniqueidentifier(16) [unique, not null]
+  "code" nvarchar(100) [unique, not null]
+  "value" nvarchar(MAX) [not null]
+  "computed_at" datetime2 [not null, default: `getdate()`]
+
+  Indexes {
+    code [type: nonclustered, name: "IDX_survey_case_codes_code"]
+    session_id [type: nonclustered, name: "IDX_survey_case_codes_session_id"]
+  }
+}
+
+Table "dbo"."survey_cases" {
+  "id" uniqueidentifier(16) [pk, not null, default: `newsequentialid()`]
+  "created_by" uniqueidentifier(16)
+  "last_updated_by" uniqueidentifier(16)
+  "created_at" datetime2 [not null, default: `getdate()`]
+  "last_updated_at" datetime2 [not null, default: `getdate()`]
+  "deleted_at" datetime2
+  "is_deleted" bit [not null, default: 0]
+  "survey_master_config_id" uniqueidentifier(16) [not null]
+  "client_id" uniqueidentifier(16) [not null]
+  "surveyor_id" uniqueidentifier(16) [not null]
+  "status" nvarchar(50) [not null, check: `[status]='abandoned' OR [status]='completed' OR [status]='in_progress' OR [status]='archived' OR [status]='published' OR [status]='draft'`, default: 'in_progress']
+  "submitted_at" datetime2
+
+  Indexes {
+    client_id [type: nonclustered, name: "IDX_survey_cases_client_id"]
+    status [type: nonclustered, name: "IDX_survey_cases_status"]
+    survey_master_config_id [type: nonclustered, name: "IDX_survey_cases_survey_config_id"]
+  }
+}
+
+Ref "FK_audit_logs_user_id":"dbo"."users"."id" < "dbo"."audit_logs"."user_id"
+
+Ref "FK_devices_user_id":"dbo"."users"."id" < "dbo"."devices"."user_id"
+
+Ref "FK_notifications_user_id":"dbo"."users"."id" < "dbo"."notifications"."user_id"
+
+Ref "FK_survey_case_answers_session_id":"dbo"."survey_sessions"."id" < "dbo"."survey_case_answers"."session_id"
+
+Ref "FK_survey_case_answers_answered_by":"dbo"."users"."id" < "dbo"."survey_case_answers"."answered_by"
+
+Ref "FK_survey_case_attachments_uploaded_by":"dbo"."users"."id" < "dbo"."survey_case_attachments"."uploaded_by"
+
+Ref "FK_survey_case_attachments_session_id":"dbo"."survey_sessions"."id" < "dbo"."survey_case_attachments"."session_id"
+
+Ref "FK_survey_case_codes_session_id":"dbo"."survey_sessions"."id" < "dbo"."survey_case_codes"."session_id"
+
+Ref "FK_survey_cases_client_id":"dbo"."clients"."id" < "dbo"."survey_cases"."client_id"
+
+Ref "FK_survey_cases_surveyor_id":"dbo"."users"."id" < "dbo"."survey_cases"."surveyor_id"
+
+Ref "FK_survey_cases_survey_config_id":"dbo"."survey_configs"."id" < "dbo"."survey_cases"."survey_master_config_id"
+
+Ref "FK_survey_configs_client_id":"dbo"."clients"."id" < "dbo"."survey_configs"."client_id"
+
+Ref "FK_survey_configs_published_by":"dbo"."users"."id" < "dbo"."survey_configs"."published_by"
+
+Ref "FK_survey_configs_created_by":"dbo"."users"."id" < "dbo"."survey_configs"."created_by"
+
+Ref "FK_survey_master_answers_answered_by":"dbo"."users"."id" < "dbo"."survey_master_answers"."answered_by"
+
+Ref "FK_survey_master_code_definitions_survey_master_config_id":"dbo"."survey_configs"."id" < "dbo"."survey_master_code_definitions"."survey_master_config_id"
+
+Ref "FK_survey_master_config_change_history_survey_master_config_id":"dbo"."survey_configs"."id" < "dbo"."survey_master_config_change_history"."survey_master_config_id"
+
+Ref "FK_survey_master_config_change_history_changed_by":"dbo"."users"."id" < "dbo"."survey_master_config_change_history"."changed_by"
+
+Ref "FK_survey_master_questions_sub_section_id":"dbo"."survey_master_sub_sections"."id" < "dbo"."survey_master_questions"."sub_section_id"
+
+Ref "FK_survey_master_sections_survey_config_id":"dbo"."survey_configs"."id" < "dbo"."survey_master_sections"."survey_master_config_id"
+
+Ref "FK_survey_master_sub_sections_survey_config_id":"dbo"."survey_configs"."id" < "dbo"."survey_master_sub_sections"."survey_master_config_id"
+
+Ref "FK_survey_sessions_client_id":"dbo"."clients"."id" < "dbo"."survey_sessions"."client_id"
+
+Ref "FK_survey_sessions_user_id":"dbo"."users"."id" < "dbo"."survey_sessions"."user_id"
+
+Ref "FK_system_settings_updated_by":"dbo"."users"."id" < "dbo"."system_settings"."updated_by"
+
+Ref "FK_user_sessions_user_id":"dbo"."users"."id" < "dbo"."user_sessions"."user_id"

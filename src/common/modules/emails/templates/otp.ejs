@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP Verification</title>
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #f8f5fc; font-family: Arial, sans-serif">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8f5fc; padding: 30px 0">
+    <tr>
+      <td align="center">
+        <table width="600" border="0" cellspacing="0" cellpadding="0"
+          style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05)">
+          <!-- Header -->
+          <tr>
+            <td align="center" style="background-color: #6c2bd9; padding: 20px">
+              <% if (COMPANY_LOGO_URL) { %>
+                <img src="<%= COMPANY_LOGO_URL %>" alt="Company Logo"
+                  style="max-height:48px; display:block; margin: 0 auto 10px;" />
+                <% } %>
+                  <h2 style="color: #ffffff; margin: 0">Welcome to <%= appName || 'Our App' %>
+                  </h2>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding: 30px; color: #333333">
+              <h3 style="margin-top: 0">Hello!</h3>
+              <p>Your One-Time Password (OTP) is:</p>
+              <h1 style="color: #6c2bd9; font-size: 36px; letter-spacing: 2px; margin: 20px 0">
+                <%= otp %>
+              </h1>
+              <p>This OTP will expire in <b>5 minutes</b>. Please do not share it with anyone.</p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f4f6f8; padding: 18px 30px; color: #666666; font-size: 13px;">
+              <table width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td style="vertical-align: middle; width: 80px;">
+                    <% if (COMPANY_LOGO_URL) { %>
+                      <img src="<%= COMPANY_LOGO_URL %>" alt="Company Logo" style="max-height:40px; display:block;" />
+                      <% } %>
+                  </td>
+                  <td style="vertical-align: middle; text-align: left; padding-left: 12px;">
+                    <div style="font-weight:600; color:#222;">My Company</div>
+                    <div style="color:#666666; margin-top:4px;">
+                      <%= COMPANY_ADDRESS %>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>
